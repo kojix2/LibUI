@@ -226,8 +226,9 @@ After updating `lib/libui/version.rb` and pushing `0.2-stable`, wait for CI to
 pass, then push the new version tag to publish platform-specific and generic gems:
 
 ```sh
-git tag v0.2.5
-git push origin v0.2.5
+tag="v$(ruby -r ./lib/libui/version -e 'print LibUI::VERSION')"
+git tag "$tag"
+git push origin "$tag"
 ```
 
 The release workflow uses RubyGems Trusted Publishing via the
@@ -251,7 +252,7 @@ Windows Ruby (use `x64-mingw-ucrt` in place of `x64-mingw32` for UCRT):
 gem install rake rubyzip
 GEM_PLATFORM=x64-mingw32 rake vendor:auto
 GEM_PLATFORM=x64-mingw32 gem build libui.gemspec
-gem push libui-0.2.5-x64-mingw32.gem
+gem push libui-0.2.6-x64-mingw32.gem
 ```
 
 ### libui or libui-ng
