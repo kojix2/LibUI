@@ -8,13 +8,13 @@ a native GUI library for Windows, macOS, and Linux.
 
 ## Release lines
 
-:construction: This README describes the `main` branch and the 0.3.x series, which track the
-newer libui-ng dev API. The 3.0 API is currently under development and is subject to change.
-
-The 0.2.x series is maintained separately on
-[`0.2-stable`](https://github.com/kojix2/LibUI/tree/0.2-stable) for compatibility
-with the older libui-ng API. Existing 0.2.x applications can stay on
-that series while it receives fixes and compatible additions.
+- **0.2.x is the current stable series.** It uses stable libui-ng builds and
+  returns Fiddle pointers from text getters such as `label_text`.
+  See the [0.2-stable README](https://github.com/kojix2/LibUI/blob/0.2-stable/README.md)
+  and [examples](https://github.com/kojix2/LibUI/tree/0.2-stable/examples).
+- **0.3.x is in development on `main`.** It tracks the libui-ng dev API, returns
+  Ruby strings from those getters, and adds drawing and table helpers.
+  The API notes and examples below cover 0.3.x. The stable release date is undecided.
 
 ## Screenshots
 
@@ -28,12 +28,14 @@ that series while it receives fixes and compatible additions.
 gem install libui
 ```
 
+This installs the current stable gem.
+
 Gems for supported platforms include the libui-ng shared library. For a local libui-ng
 build, set `LIBUIDIR` to the directory containing its `.dll`, `.dylib`, or
 `.so` file. On Windows, the library may also need the
 [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 
-To install a prerelease version, use `gem install libui --pre`. 
+To try the 0.3.x preview, use `gem install libui --pre`.
 
 ## Quick start
 
@@ -59,8 +61,9 @@ UI.main
 UI.uninit
 ```
 
-Run the example with `ruby hello.rb`. Explore [examples](examples) for
-individual controls and [examples2](examples2) for larger applications.
+Run the example with `ruby hello.rb`. For 0.3.x, see [examples](examples) and
+[examples2](examples2). For 0.2.x, see the
+[stable examples](https://github.com/kojix2/LibUI/tree/0.2-stable/examples).
 
 ## API
 
