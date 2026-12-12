@@ -63,6 +63,8 @@ module LibUI
                     key_event: key_event }
       @native = FFI::AreaHandler.malloc
       @native.to_ptr.free = Fiddle::RUBY_FREE
+      @native.ScrollEvent = nil
+      @native.UserData = nil
       @closures = {}
       install_callbacks
     end

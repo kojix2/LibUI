@@ -45,6 +45,39 @@ class LibUITest < Minitest::Test
     LibUI.control_destroy(main_window) if main_window && !main_window.null?
   end
 
+  def test_ffi_image_buffer
+    init_libui
+    buffer = LibUI::FFI.uiNewImageBuffer(2, 1, LibUI::ImageBufferRGBA8Straight)
+    refute buffer.null?
+
+    width = Fiddle::Pointer.malloc(Fiddle::SIZEOF_INT, Fiddle::RUBY_FREE)
+    height = Fiddle::Pointer.malloc(Fiddle::SIZEOF_INT, Fiddle::RUBY_FREE)
+    LibUI::FFI.uiImageBufferGetSize(buffer, width, height)
+    assert_equal 2, width[0, Fiddle::SIZEOF_INT].unpack1('i!')
+    assert_equal 1, height[0, Fiddle::SIZEOF_INT].unpack1('i!')
+
+    pixels = [255, 0, 0, 255, 0, 128, 0, 128].pack('C*')
+    assert_equal 1, LibUI::FFI.uiImageBufferUpdate(buffer, pixels, pixels.bytesize, 8)
+    assert_equal 1, LibUI::FFI.uiImageBufferUpdateRect(buffer, 1, 0, 1, 1, pixels, 4, 4)
+  ensure
+    LibUI::FFI.uiFreeImageBuffer(buffer) if buffer
+  end
+
+  def test_ffi_drop_data_copy_text
+    init_libui
+    payload = LibUI::FFI::DropData.malloc(Fiddle::RUBY_FREE)
+    text = 'Drag and drop'
+    payload.Format = LibUI::DropFormatText
+    payload.Text = Fiddle::Pointer[text]
+    payload.TextLength = text.bytesize
+
+    copy = LibUI::FFI.uiDropDataCopyText(payload)
+    refute copy.null?
+    assert_equal text, copy.to_s
+  ensure
+    LibUI::FFI.uiFreeText(copy) if copy && !copy.null?
+  end
+
   private
 
   def init_libui

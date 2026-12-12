@@ -37,13 +37,13 @@ module LibUI
 
     typealias('uint32_t', 'unsigned int')
     typealias('uint64_t', 'unsigned long long')
+    typealias 'uiModifiers', 'unsigned int'
 
     InitOptions = struct [
       'size_t Size'
     ]
 
-    # https://github.com/andlabs/libui/blob/master/ui.h
-    # keep same order
+    # Public C API from the bundled libui-ng ui.h.
 
     try_extern 'const char *uiVersion(void)'
     try_extern 'const char *uiInit(uiInitOptions *options)'
@@ -58,6 +58,7 @@ module LibUI
     try_extern 'void uiTimer(int milliseconds, int (*f)(void *data), void *data)'
     try_extern 'void uiOnShouldQuit(int (*f)(void *data), void *data)'
     try_extern 'void uiFreeText(char *text)'
+    try_extern 'void uiFreeTextArray(char **texts)'
 
     Control = struct [
       'uint32_t Signature',
@@ -89,6 +90,8 @@ module LibUI
     try_extern 'int uiControlEnabled(uiControl *c)'
     try_extern 'void uiControlEnable(uiControl *c)'
     try_extern 'void uiControlDisable(uiControl *c)'
+    try_extern 'void uiControlSetFocus(uiControl *c)'
+    try_extern 'int uiControlFocused(uiControl *c)'
     try_extern 'void uiControlSetMinimumSize(uiControl *c, int width, int height)'
 
     try_extern 'uiControl *uiAllocControl(size_t n, uint32_t OSsig, uint32_t typesig, const char *typenamestr)'
@@ -304,6 +307,7 @@ module LibUI
 
     # uiMenuItem
 
+    try_extern 'void uiMenuItemSetShortcut(uiMenuItem *item, unsigned int key, uiModifiers modifiers)'
     try_extern 'void uiMenuItemEnable(uiMenuItem *m)'
     try_extern 'void uiMenuItemDisable(uiMenuItem *m)'
     try_extern 'void uiMenuItemOnClicked(uiMenuItem *m, void (*f)(uiMenuItem *sender, uiWindow *window, void *senderData), void *data)'
@@ -321,7 +325,9 @@ module LibUI
     try_extern 'uiMenu *uiNewMenu(const char *name)'
 
     try_extern 'char *uiOpenFile(uiWindow *parent)'
+    try_extern 'char **uiOpenFiles(uiWindow *parent)'
     try_extern 'char *uiOpenFolder(uiWindow *parent)'
+    try_extern 'char **uiOpenFolders(uiWindow *parent)'
     try_extern 'char *uiSaveFile(uiWindow *parent)'
     try_extern 'void uiMsgBox(uiWindow *parent, const char *title, const char *description)'
     try_extern 'void uiMsgBoxError(uiWindow *parent, const char *title, const char *description)'
@@ -333,7 +339,9 @@ module LibUI
       'void (*MouseEvent)(uiAreaHandler *, uiArea *, uiAreaMouseEvent *)',
       'void (*MouseCrossed)(uiAreaHandler *, uiArea *, int left)',
       'void (*DragBroken)(uiAreaHandler *, uiArea *)',
-      'int (*KeyEvent)(uiAreaHandler *, uiArea *, uiAreaKeyEvent *)'
+      'int (*KeyEvent)(uiAreaHandler *, uiArea *, uiAreaKeyEvent *)',
+      'int (*ScrollEvent)(uiAreaHandler *, uiArea *, uiAreaScrollEvent *)',
+      'void *UserData'
     ]
 
     typealias 'uiWindowResizeEdge', 'int'
@@ -412,6 +420,7 @@ module LibUI
     try_extern 'void uiDrawPathBezierTo(uiDrawPath *p, double c1x, double c1y, double c2x, double c2y, double endX, double endY)'
     try_extern 'void uiDrawPathCloseFigure(uiDrawPath *p)'
     try_extern 'void uiDrawPathAddRectangle(uiDrawPath *p, double x, double y, double width, double height)'
+    try_extern 'void uiDrawPathAddRoundedRectangle(uiDrawPath *p, double x, double y, double width, double height, double radius)'
     try_extern 'int uiDrawPathEnded(uiDrawPath *p)'
     try_extern 'void uiDrawPathEnd(uiDrawPath *p)'
     try_extern 'void uiDrawStroke(uiDrawContext *c, uiDrawPath *path, uiDrawBrush *b, uiDrawStrokeParams *p)'
@@ -532,14 +541,38 @@ module LibUI
     try_extern 'void uiDrawText(uiDrawContext *c, uiDrawTextLayout *tl, double x, double y)'
     try_extern 'void uiDrawTextLayoutExtents(uiDrawTextLayout *tl, double *width, double *height)'
 
+    # uiImageBuffer
+
+    typealias 'uiImageBufferFormat', 'int'
+    typealias 'uiImageBufferInterpolation', 'int'
+
+    DrawImageBufferParams = struct [
+      'size_t Size',
+      'int SourceX',
+      'int SourceY',
+      'int SourceWidth',
+      'int SourceHeight',
+      'double X',
+      'double Y',
+      'double Width',
+      'double Height',
+      'uiImageBufferInterpolation Interpolation'
+    ]
+
+    try_extern 'uiImageBuffer *uiNewImageBuffer(int pixelWidth, int pixelHeight, uiImageBufferFormat format)'
+    try_extern 'void uiFreeImageBuffer(uiImageBuffer *buffer)'
+    try_extern 'void uiImageBufferGetSize(const uiImageBuffer *buffer, int *pixelWidth, int *pixelHeight)'
+    try_extern 'int uiImageBufferUpdate(uiImageBuffer *buffer, const void *pixels, size_t byteLength, size_t byteStride)'
+    try_extern 'int uiImageBufferUpdateRect(uiImageBuffer *buffer, int x, int y, int width, int height, const void *pixels, size_t byteLength, size_t byteStride)'
+    try_extern 'void uiDrawImageBuffer(uiDrawContext *c, const uiImageBuffer *buffer, double x, double y, double width, double height, uiImageBufferInterpolation interpolation)'
+    try_extern 'void uiDrawImageBufferWithParams(uiDrawContext *c, const uiImageBuffer *buffer, const uiDrawImageBufferParams *params)'
+
     # uiFontButton
 
     try_extern 'void uiFontButtonFont(uiFontButton *b, uiFontDescriptor *desc)'
     try_extern 'void uiFontButtonOnChanged(uiFontButton *b, void (*f)(uiFontButton *sender, void *senderData), void *data)'
     try_extern 'uiFontButton *uiNewFontButton(void)'
     try_extern 'void uiFreeFontButtonFont(uiFontDescriptor *desc)'
-
-    typealias 'uiModifiers', 'int'
 
     AreaMouseEvent = struct [
       'double X',
@@ -551,6 +584,14 @@ module LibUI
       'int Count',
       'uiModifiers Modifiers',
       'uint64_t Held1To64'
+    ]
+
+    AreaScrollEvent = struct [
+      'double X',
+      'double Y',
+      'double DeltaX',
+      'double DeltaY',
+      'uiModifiers Modifiers'
     ]
 
     typealias 'uiExtKey', 'int'
@@ -596,6 +637,7 @@ module LibUI
 
     try_extern 'uiImage *uiNewImage(double width, double height)'
     try_extern 'void uiFreeImage(uiImage *i)'
+    try_extern 'void uiImageGetSize(uiImage *i, double *width, double *height)'
     try_extern 'void uiImageAppend(uiImage *i, const void *pixels, int pixelWidth, int pixelHeight, int byteStride)'
 
     # uiToolbar
@@ -648,7 +690,8 @@ module LibUI
       'uiTableValueType (*ColumnType)(uiTableModelHandler *, uiTableModel *, int)',
       'int (*NumRows)(uiTableModelHandler *, uiTableModel *)',
       'uiTableValue *(*CellValue)(uiTableModelHandler *mh, uiTableModel *m, int row, int column)',
-      'void (*SetCellValue)(uiTableModelHandler *, uiTableModel *, int, int, const uiTableValue *)'
+      'void (*SetCellValue)(uiTableModelHandler *, uiTableModel *, int, int, const uiTableValue *)',
+      'void *UserData'
     ]
 
     try_extern 'uiTableModel *uiNewTableModel(uiTableModelHandler *mh)'
@@ -700,5 +743,41 @@ module LibUI
       'int NumRows',
       'int *Rows'
     ]
+
+    # Drag and drop
+
+    typealias 'uiDropFormat', 'unsigned int'
+    typealias 'uiDropAction', 'unsigned int'
+    typealias 'uiDropResult', 'unsigned int'
+    typealias 'uiDropStatus', 'unsigned int'
+
+    DropInfo = struct [
+      'unsigned int Formats',
+      'uiDropFormat Format',
+      'double X',
+      'double Y'
+    ]
+
+    DropData = struct [
+      'uiDropFormat Format',
+      'const char *Text',
+      'size_t TextLength',
+      'const char *const *Files',
+      'size_t FileCount'
+    ]
+
+    # The caller must retain callback closures until ReleaseUserData returns.
+    DropHandler = struct [
+      'size_t Size',
+      'uiDropResult (*Drop)(const uiDropInfo *info, const uiDropData *payload, void *userData)',
+      'uiDropAction (*Over)(const uiDropInfo *info, void *userData)',
+      'void (*Leave)(void *userData)',
+      'void (*ReleaseUserData)(void *userData)'
+    ]
+
+    try_extern 'uiDropStatus uiWindowSetDropHandler(uiWindow *window, unsigned int acceptedFormats, const uiDropHandler *handler, void *userData)'
+    try_extern 'uiDropStatus uiAreaSetDropHandler(uiArea *area, unsigned int acceptedFormats, const uiDropHandler *handler, void *userData)'
+    try_extern 'char *uiDropDataCopyText(const uiDropData *payload)'
+    try_extern 'char **uiDropDataCopyFiles(const uiDropData *payload)'
   end
 end

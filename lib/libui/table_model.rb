@@ -64,6 +64,7 @@ module LibUI
       @set_cell_value = set_cell_value || (rows.is_a?(Array) ? ->(row, column, value) { @rows.fetch(row)[column] = value } : nil)
       @native = FFI::TableModelHandler.malloc
       @native.to_ptr.free = Fiddle::RUBY_FREE
+      @native.UserData = nil
       @closures = {}
       install_callbacks
     end

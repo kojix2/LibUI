@@ -870,12 +870,14 @@ module LibUI
   DrawTextAlignRight  = 2
 
   # Modifiers
-  ModifierCtrl  = (1 << 0)
-  ModifierAlt   = (1 << 1)
-  ModifierShift = (1 << 2)
-  ModifierSuper = (1 << 3)
+  ModifierCtrl    = (1 << 0)
+  ModifierAlt     = (1 << 1)
+  ModifierShift   = (1 << 2)
+  ModifierSuper   = (1 << 3)
+  ModifierPrimary = (1 << 4)
 
   # ExtKey
+  ExtKeyNone      = 0
   ExtKeyEscape    = 1
   ExtKeyInsert    = 2
   ExtKeyDelete    = 3
@@ -934,6 +936,14 @@ module LibUI
   ToolbarDisplayModeIconAndTextVertical   = 2
   ToolbarDisplayModeTextOnly              = 3
 
+  # ImageBufferFormat
+  ImageBufferRGBA8Straight      = 0
+  ImageBufferRGBA8Premultiplied = 1
+
+  # ImageBufferInterpolation
+  ImageBufferInterpolationSmooth  = 0
+  ImageBufferInterpolationNearest = 1
+
   # ImageViewContentMode
   ImageViewContentCenter = 0
   ImageViewContentFit    = 1
@@ -958,4 +968,23 @@ module LibUI
   TableSelectionModeZeroOrOne  = 1
   TableSelectionModeOne        = 2
   TableSelectionModeZeroOrMany = 3
+
+  # DropFormat
+  DropFormatNone  = 0
+  DropFormatText  = 1
+  DropFormatFiles = 2
+
+  # DropAction
+  DropActionNone = 0
+  DropActionCopy = 1
+
+  # DropResult
+  DropRejected = 0
+  DropAccepted = 1
+
+  # DropStatus
+  DropStatusOK              = 0
+  DropStatusInvalidArgument = 1
+  DropStatusUnavailable     = 2
+  DropStatusNativeError     = 3
 end
