@@ -323,7 +323,9 @@
 65
 66
 67
-68</pre>
+68
+69
+70</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 59</span>
@@ -335,6 +337,8 @@
                 <span class='label'>key_event:</span> <span class='id identifier rubyid_key_event'>key_event</span> <span class='rbrace'>}</span>
   <span class='ivar'>@native</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="FFI.html" title="LibUI::FFI (module)">FFI</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="FFI.html#AreaHandler-constant" title="LibUI::FFI::AreaHandler (constant)">AreaHandler</a></span></span><span class='period'>.</span><span class='id identifier rubyid_malloc'>malloc</span>
   <span class='ivar'>@native</span><span class='period'>.</span><span class='id identifier rubyid_to_ptr'>to_ptr</span><span class='period'>.</span><span class='id identifier rubyid_free'>free</span> <span class='op'>=</span> <span class='const'>Fiddle</span><span class='op'>::</span><span class='const'>RUBY_FREE</span>
+  <span class='ivar'>@native</span><span class='period'>.</span><span class='const'>ScrollEvent</span> <span class='op'>=</span> <span class='kw'>nil</span>
+  <span class='ivar'>@native</span><span class='period'>.</span><span class='const'>UserData</span> <span class='op'>=</span> <span class='kw'>nil</span>
   <span class='ivar'>@closures</span> <span class='op'>=</span> <span class='lbrace'>{</span><span class='rbrace'>}</span>
   <span class='id identifier rubyid_install_callbacks'>install_callbacks</span>
 <span class='kw'>end</span></pre>
@@ -365,13 +369,13 @@
       <pre class="lines">
 
 
-89
-90
 91
-92</pre>
+92
+93
+94</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 89</span>
+      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 91</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_on_drag_broken'>on_drag_broken</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='ivar'>@handlers</span><span class='lbracket'>[</span><span class='symbol'>:drag_broken</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_block'>block</span>
@@ -397,13 +401,13 @@
       <pre class="lines">
 
 
-74
-75
 76
-77</pre>
+77
+78
+79</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 74</span>
+      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 76</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_on_draw'>on_draw</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='ivar'>@handlers</span><span class='lbracket'>[</span><span class='symbol'>:draw</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_block'>block</span>
@@ -429,13 +433,13 @@
       <pre class="lines">
 
 
-94
-95
 96
-97</pre>
+97
+98
+99</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 94</span>
+      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 96</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_on_key_event'>on_key_event</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='ivar'>@handlers</span><span class='lbracket'>[</span><span class='symbol'>:key_event</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_block'>block</span>
@@ -461,13 +465,13 @@
       <pre class="lines">
 
 
-84
-85
 86
-87</pre>
+87
+88
+89</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 84</span>
+      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 86</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_on_mouse_crossed'>on_mouse_crossed</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='ivar'>@handlers</span><span class='lbracket'>[</span><span class='symbol'>:mouse_crossed</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_block'>block</span>
@@ -493,13 +497,13 @@
       <pre class="lines">
 
 
-79
-80
 81
-82</pre>
+82
+83
+84</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 79</span>
+      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 81</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_on_mouse_event'>on_mouse_event</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='ivar'>@handlers</span><span class='lbracket'>[</span><span class='symbol'>:mouse_event</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_block'>block</span>
@@ -525,12 +529,12 @@
       <pre class="lines">
 
 
-70
-71
-72</pre>
+72
+73
+74</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 70</span>
+      <pre class="code"><span class="info file"># File 'lib/libui/area_handler.rb', line 72</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_to_ptr'>to_ptr</span>
   <span class='ivar'>@native</span><span class='period'>.</span><span class='id identifier rubyid_to_ptr'>to_ptr</span>
@@ -545,7 +549,7 @@
 </div>
 
       <div id="footer">
-  Generated on Sat Dec 12 09:12:13 2026 by
+  Generated on Sat Dec 12 12:19:01 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.0.10).
 </div>

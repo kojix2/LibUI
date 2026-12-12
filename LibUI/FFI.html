@@ -184,7 +184,9 @@
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>void (*MouseEvent)(uiAreaHandler *, uiArea *, uiAreaMouseEvent *)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>void (*MouseCrossed)(uiAreaHandler *, uiArea *, int left)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>void (*DragBroken)(uiAreaHandler *, uiArea *)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
-  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int (*KeyEvent)(uiAreaHandler *, uiArea *, uiAreaKeyEvent *)</span><span class='tstring_end'>&#39;</span></span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int (*KeyEvent)(uiAreaHandler *, uiArea *, uiAreaKeyEvent *)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int (*ScrollEvent)(uiAreaHandler *, uiArea *, uiAreaScrollEvent *)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>void *UserData</span><span class='tstring_end'>&#39;</span></span>
 <span class='rbracket'>]</span></pre></dd>
       
         <dt id="AreaDrawParams-constant" class="">AreaDrawParams =
@@ -284,6 +286,22 @@
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uiDrawTextAlign Align</span><span class='tstring_end'>&#39;</span></span>
 <span class='rbracket'>]</span></pre></dd>
       
+        <dt id="DrawImageBufferParams-constant" class="">DrawImageBufferParams =
+          
+        </dt>
+        <dd><pre class="code"><span class='id identifier rubyid_struct'>struct</span> <span class='lbracket'>[</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>size_t Size</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int SourceX</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int SourceY</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int SourceWidth</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int SourceHeight</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>double X</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>double Y</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>double Width</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>double Height</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uiImageBufferInterpolation Interpolation</span><span class='tstring_end'>&#39;</span></span>
+<span class='rbracket'>]</span></pre></dd>
+      
         <dt id="AreaMouseEvent-constant" class="">AreaMouseEvent =
           
         </dt>
@@ -297,6 +315,17 @@
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int Count</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uiModifiers Modifiers</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uint64_t Held1To64</span><span class='tstring_end'>&#39;</span></span>
+<span class='rbracket'>]</span></pre></dd>
+      
+        <dt id="AreaScrollEvent-constant" class="">AreaScrollEvent =
+          
+        </dt>
+        <dd><pre class="code"><span class='id identifier rubyid_struct'>struct</span> <span class='lbracket'>[</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>double X</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>double Y</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>double DeltaX</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>double DeltaY</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uiModifiers Modifiers</span><span class='tstring_end'>&#39;</span></span>
 <span class='rbracket'>]</span></pre></dd>
       
         <dt id="AreaKeyEvent-constant" class="">AreaKeyEvent =
@@ -318,7 +347,8 @@
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uiTableValueType (*ColumnType)(uiTableModelHandler *, uiTableModel *, int)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int (*NumRows)(uiTableModelHandler *, uiTableModel *)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uiTableValue *(*CellValue)(uiTableModelHandler *mh, uiTableModel *m, int row, int column)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
-  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>void (*SetCellValue)(uiTableModelHandler *, uiTableModel *, int, int, const uiTableValue *)</span><span class='tstring_end'>&#39;</span></span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>void (*SetCellValue)(uiTableModelHandler *, uiTableModel *, int, int, const uiTableValue *)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>void *UserData</span><span class='tstring_end'>&#39;</span></span>
 <span class='rbracket'>]</span></pre></dd>
       
         <dt id="TableTextColumnOptionalParams-constant" class="">TableTextColumnOptionalParams =
@@ -342,6 +372,47 @@
         <dd><pre class="code"><span class='id identifier rubyid_struct'>struct</span> <span class='lbracket'>[</span>
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int NumRows</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
   <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>int *Rows</span><span class='tstring_end'>&#39;</span></span>
+<span class='rbracket'>]</span></pre></dd>
+      
+        <dt id="DropInfo-constant" class="">DropInfo =
+          
+        </dt>
+        <dd><pre class="code"><span class='id identifier rubyid_struct'>struct</span> <span class='lbracket'>[</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>unsigned int Formats</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uiDropFormat Format</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>double X</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>double Y</span><span class='tstring_end'>&#39;</span></span>
+<span class='rbracket'>]</span></pre></dd>
+      
+        <dt id="DropData-constant" class="">DropData =
+          
+        </dt>
+        <dd><pre class="code"><span class='id identifier rubyid_struct'>struct</span> <span class='lbracket'>[</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uiDropFormat Format</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>const char *Text</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>size_t TextLength</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>const char *const *Files</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>size_t FileCount</span><span class='tstring_end'>&#39;</span></span>
+<span class='rbracket'>]</span></pre></dd>
+      
+        <dt id="DropHandler-constant" class="">DropHandler =
+          <div class="docstring">
+  <div class="discussion">
+    <p>The caller must retain callback closures until ReleaseUserData returns.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+        </dt>
+        <dd><pre class="code"><span class='id identifier rubyid_struct'>struct</span> <span class='lbracket'>[</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>size_t Size</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uiDropResult (*Drop)(const uiDropInfo *info, const uiDropData *payload, void *userData)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>uiDropAction (*Over)(const uiDropInfo *info, void *userData)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>void (*Leave)(void *userData)</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
+  <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>void (*ReleaseUserData)(void *userData)</span><span class='tstring_end'>&#39;</span></span>
 <span class='rbracket'>]</span></pre></dd>
       
     </dl>
@@ -574,7 +645,7 @@
 </div>
 
       <div id="footer">
-  Generated on Sat Dec 12 09:12:12 2026 by
+  Generated on Sat Dec 12 12:19:01 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.0.10).
 </div>
