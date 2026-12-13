@@ -5583,7 +5583,7 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="code"><span class="info file"># File 'lib/libui.rb', line 407</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_file'>open_file</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='label'>path:</span> <span class='kw'>true</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -5643,7 +5643,7 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="code"><span class="info file"># File 'lib/libui.rb', line 415</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_folder'>open_folder</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='label'>path:</span> <span class='kw'>true</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -5978,7 +5978,7 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="code"><span class="info file"># File 'lib/libui.rb', line 423</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_save_file'>save_file</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='label'>path:</span> <span class='kw'>true</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -6800,7 +6800,7 @@ Coordinates are measured from the top left corner of the screen.</p>
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 13 00:37:51 2026 by
+  Generated on Sun Dec 13 00:52:26 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.0.10).
 </div>
