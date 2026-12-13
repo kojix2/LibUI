@@ -32,6 +32,10 @@ module LibUI
   extend LibUIBase
 
   class << self
+    def control_focused?(control)
+      control_focused(control) != 0
+    end
+
     def control_on_destroyed(control, callback = nil, data = nil, &block)
       callback = block if block
       unless callback.nil? || callback.respond_to?(:call)

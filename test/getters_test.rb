@@ -1,6 +1,16 @@
 require 'test_helper'
 
 class GettersTest < Minitest::Test
+  def test_control_focused_returns_a_boolean
+    focused = 0
+    with_stub(:uiControlFocused, proc { |_control| focused }) do
+      assert_equal false, LibUI.control_focused?(nil)
+      focused = 2
+      assert_equal true, LibUI.control_focused?(nil)
+      assert_equal 2, LibUI.control_focused(nil)
+    end
+  end
+
   def test_date_time_picker_time_returns_a_ruby_time
     with_stub(:uiDateTimePickerTime, proc do |_picker, tm|
       tm.tm_year = 124
