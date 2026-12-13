@@ -1227,6 +1227,28 @@
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#area_on_drop_text-class_method" title="area_on_drop_text (class method)">.<strong>area_on_drop_text</strong>(area, &amp;block)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#attribute_color-class_method" title="attribute_color (class method)">.<strong>attribute_color</strong>(attribute)  &#x21d2; Object </a>
     
 
@@ -1514,6 +1536,28 @@
   <span class="summary_signature">
     
       <a href="#combobox_insert_at-class_method" title="combobox_insert_at (class method)">.<strong>combobox_insert_at</strong>(combobox, index, text = &#39;&#39;)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#control_focused%3F-class_method" title="control_focused? (class method)">.<strong>control_focused?</strong>(control)  &#x21d2; Boolean </a>
     
 
     
@@ -2041,6 +2085,28 @@
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#image_buffer_get_size-class_method" title="image_buffer_get_size (class method)">.<strong>image_buffer_get_size</strong>(buffer, *native_outputs)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#image_buffer_update-class_method" title="image_buffer_update (class method)">.<strong>image_buffer_update</strong>(buffer, pixels, byte_stride, *native_stride)  &#x21d2; Object </a>
     
 
@@ -2218,6 +2284,28 @@
   <span class="summary_signature">
     
       <a href="#menu_append_item-class_method" title="menu_append_item (class method)">.<strong>menu_append_item</strong>(menu, name = &#39;&#39;)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#menu_item_set_shortcut-class_method" title="menu_item_set_shortcut (class method)">.<strong>menu_item_set_shortcut</strong>(item, key, modifiers)  &#x21d2; Object </a>
     
 
     
@@ -3163,6 +3251,50 @@
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#window_on_drop_files-class_method" title="window_on_drop_files (class method)">.<strong>window_on_drop_files</strong>(window, &amp;block)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#window_on_drop_text-class_method" title="window_on_drop_text (class method)">.<strong>window_on_drop_text</strong>(window, &amp;block)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#window_position-class_method" title="window_position (class method)">.<strong>window_position</strong>(w)  &#x21d2; Array </a>
     
 
@@ -3326,37 +3458,45 @@
       <pre class="lines">
 
 
-140
-141
-142
-143
 144
 145
-146
-147
-148
-149
-150
-151
-152
-153</pre>
+146</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 140</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 144</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_area_on_drop_files'>area_on_drop_files</span><span class='lparen'>(</span><span class='id identifier rubyid_area'>area</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_status'>status</span> <span class='op'>=</span> <span class='kw'>if</span> <span class='id identifier rubyid_block'>block</span>
-             <span class='id identifier rubyid_registration'>registration</span> <span class='op'>=</span> <span class='const'>Object</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span>
-             <span class='id identifier rubyid_handler'>handler</span> <span class='op'>=</span> <span class='id identifier rubyid_file_drop_handler'>file_drop_handler</span><span class='lparen'>(</span><span class='id identifier rubyid_registration'>registration</span><span class='comma'>,</span> <span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
-             <span class='const'><span class='object_link'><a href="LibUI/FFI.html" title="LibUI::FFI (module)">FFI</a></span></span><span class='period'>.</span><span class='id identifier rubyid_uiAreaSetDropHandler'>uiAreaSetDropHandler</span><span class='lparen'>(</span><span class='id identifier rubyid_area'>area</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#DropFormatFiles-constant" title="LibUI::DropFormatFiles (constant)">DropFormatFiles</a></span></span><span class='comma'>,</span> <span class='id identifier rubyid_handler'>handler</span><span class='comma'>,</span> <span class='kw'>nil</span><span class='rparen'>)</span>
-           <span class='kw'>else</span>
-             <span class='const'><span class='object_link'><a href="LibUI/FFI.html" title="LibUI::FFI (module)">FFI</a></span></span><span class='period'>.</span><span class='id identifier rubyid_uiAreaSetDropHandler'>uiAreaSetDropHandler</span><span class='lparen'>(</span><span class='id identifier rubyid_area'>area</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#DropFormatNone-constant" title="LibUI::DropFormatNone (constant)">DropFormatNone</a></span></span><span class='comma'>,</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='kw'>nil</span><span class='rparen'>)</span>
-           <span class='kw'>end</span>
-  <span class='id identifier rubyid_raise'>raise</span> <span class='const'><span class='object_link'><a href="LibUI/Error.html" title="LibUI::Error (class)">Error</a></span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>could not set Area file drop handler (status </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_status'>status</span><span class='embexpr_end'>}</span><span class='tstring_content'>)</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_status'>status</span> <span class='op'>==</span> <span class='const'><span class='object_link'><a href="#DropStatusOK-constant" title="LibUI::DropStatusOK (constant)">DropStatusOK</a></span></span>
+  <span class='id identifier rubyid_set_drop_handler'>set_drop_handler</span><span class='lparen'>(</span><span class='id identifier rubyid_area'>area</span><span class='comma'>,</span> <span class='symbol'>:uiAreaSetDropHandler</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#DropFormatFiles-constant" title="LibUI::DropFormatFiles (constant)">DropFormatFiles</a></span></span><span class='comma'>,</span> <span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="area_on_drop_text-class_method">
+  
+    .<strong>area_on_drop_text</strong>(area, &amp;block)  &#x21d2; <tt>Object</tt> 
+  
 
-  <span class='kw'>nil</span>
-<span class='kw'>ensure</span>
-  <span class='const'>CallbackRegistry</span><span class='period'>.</span><span class='id identifier rubyid_release_global'>release_global</span><span class='lparen'>(</span><span class='id identifier rubyid_registration'>registration</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_registration'>registration</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_status'>status</span> <span class='op'>!=</span> <span class='const'><span class='object_link'><a href="#DropStatusOK-constant" title="LibUI::DropStatusOK (constant)">DropStatusOK</a></span></span>
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+148
+149
+150</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 148</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_area_on_drop_text'>area_on_drop_text</span><span class='lparen'>(</span><span class='id identifier rubyid_area'>area</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_set_drop_handler'>set_drop_handler</span><span class='lparen'>(</span><span class='id identifier rubyid_area'>area</span><span class='comma'>,</span> <span class='symbol'>:uiAreaSetDropHandler</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#DropFormatText-constant" title="LibUI::DropFormatText (constant)">DropFormatText</a></span></span><span class='comma'>,</span> <span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -3378,12 +3518,12 @@
       <pre class="lines">
 
 
-508
-509
-510</pre>
+524
+525
+526</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 508</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 524</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_attribute_color'>attribute_color</span><span class='lparen'>(</span><span class='id identifier rubyid_attribute'>attribute</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_outputs'>read_outputs</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>d</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='int'>4</span><span class='rparen'>)</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_g'>g</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_a'>a</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_attribute'>attribute</span><span class='comma'>,</span> <span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_g'>g</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_a'>a</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -3408,12 +3548,12 @@
       <pre class="lines">
 
 
-440
-441
-442</pre>
+456
+457
+458</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 440</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 456</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_attribute_family'>attribute_family</span><span class='lparen'>(</span><span class='id identifier rubyid_attribute'>attribute</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_borrowed_text'>read_borrowed_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_attribute'>attribute</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -3438,15 +3578,15 @@
       <pre class="lines">
 
 
-720
-721
-722
-723
-724
-725</pre>
+746
+747
+748
+749
+750
+751</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 720</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 746</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_attribute_features'>attribute_features</span><span class='lparen'>(</span><span class='id identifier rubyid_attribute'>attribute</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_borrowed'>borrowed</span> <span class='op'>=</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_attribute'>attribute</span><span class='rparen'>)</span>
@@ -3474,18 +3614,18 @@
       <pre class="lines">
 
 
-512
-513
-514
-515
-516
-517
-518
-519
-520</pre>
+528
+529
+530
+531
+532
+533
+534
+535
+536</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 512</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 528</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_attribute_underline_color'>attribute_underline_color</span><span class='lparen'>(</span><span class='id identifier rubyid_attribute'>attribute</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_color'>color</span> <span class='op'>=</span> <span class='kw'>nil</span>
@@ -3516,12 +3656,12 @@
       <pre class="lines">
 
 
-341
-342
-343</pre>
+357
+358
+359</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 341</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 357</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_attributed_string_append_unattributed'>attributed_string_append_unattributed</span><span class='lparen'>(</span><span class='id identifier rubyid_attributed_string'>attributed_string</span><span class='comma'>,</span> <span class='id identifier rubyid_str'>str</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_attributed_string'>attributed_string</span><span class='comma'>,</span> <span class='id identifier rubyid_str'>str</span><span class='rparen'>)</span>
@@ -3556,29 +3696,29 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-729
-730
-731
-732
-733
-734
-735
-736
-737
-738
-739
-740
-741
-742
-743
-744
-745
-746
-747
-748</pre>
+755
+756
+757
+758
+759
+760
+761
+762
+763
+764
+765
+766
+767
+768
+769
+770
+771
+772
+773
+774</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 729</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 755</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_attributed_string_for_each_attribute'>attributed_string_for_each_attribute</span><span class='lparen'>(</span><span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='id identifier rubyid_enum_for'>enum_for</span><span class='lparen'>(</span><span class='id identifier rubyid___method__'>__method__</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='id identifier rubyid_block_given?'>block_given?</span>
@@ -3620,12 +3760,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-444
-445
-446</pre>
+460
+461
+462</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 444</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 460</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_attributed_string_string'>attributed_string_string</span><span class='lparen'>(</span><span class='id identifier rubyid_attributed_string'>attributed_string</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_borrowed_text'>read_borrowed_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_attributed_string'>attributed_string</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -3650,12 +3790,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-261
-262
-263</pre>
+266
+267
+268</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 261</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 266</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_button_set_text'>button_set_text</span><span class='lparen'>(</span><span class='id identifier rubyid_button'>button</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_button'>button</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -3680,12 +3820,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-392
-393
-394</pre>
+408
+409
+410</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 392</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 408</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_button_text'>button_text</span><span class='lparen'>(</span><span class='id identifier rubyid_button'>button</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_button'>button</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -3710,12 +3850,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-265
-266
-267</pre>
+270
+271
+272</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 265</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 270</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_checkbox_set_text'>checkbox_set_text</span><span class='lparen'>(</span><span class='id identifier rubyid_checkbox'>checkbox</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_checkbox'>checkbox</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -3740,12 +3880,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-396
-397
-398</pre>
+412
+413
+414</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 396</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 412</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_checkbox_text'>checkbox_text</span><span class='lparen'>(</span><span class='id identifier rubyid_checkbox'>checkbox</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_checkbox'>checkbox</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -3770,12 +3910,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-500
-501
-502</pre>
+516
+517
+518</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 500</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 516</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_color_button_color'>color_button_color</span><span class='lparen'>(</span><span class='id identifier rubyid_button'>button</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_outputs'>read_outputs</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>d</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='int'>4</span><span class='rparen'>)</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_g'>g</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_a'>a</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_button'>button</span><span class='comma'>,</span> <span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_g'>g</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_a'>a</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -3800,12 +3940,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-289
-290
-291</pre>
+294
+295
+296</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 289</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 294</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_combobox_append'>combobox_append</span><span class='lparen'>(</span><span class='id identifier rubyid_combobox'>combobox</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_combobox'>combobox</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -3830,15 +3970,67 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-293
-294
-295</pre>
+298
+299
+300</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 293</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 298</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_combobox_insert_at'>combobox_insert_at</span><span class='lparen'>(</span><span class='id identifier rubyid_combobox'>combobox</span><span class='comma'>,</span> <span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_combobox'>combobox</span><span class='comma'>,</span> <span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="control_focused?-class_method">
+  
+    .<strong>control_focused?</strong>(control)  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+35
+36
+37</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 35</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_control_focused?'>control_focused?</span><span class='lparen'>(</span><span class='id identifier rubyid_control'>control</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_control_focused'>control_focused</span><span class='lparen'>(</span><span class='id identifier rubyid_control'>control</span><span class='rparen'>)</span> <span class='op'>!=</span> <span class='int'>0</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -3860,17 +4052,17 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-35
-36
-37
-38
 39
 40
 41
-42</pre>
+42
+43
+44
+45
+46</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 35</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 39</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_control_on_destroyed'>control_on_destroyed</span><span class='lparen'>(</span><span class='id identifier rubyid_control'>control</span><span class='comma'>,</span> <span class='id identifier rubyid_callback'>callback</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_callback'>callback</span> <span class='op'>=</span> <span class='id identifier rubyid_block'>block</span> <span class='kw'>if</span> <span class='id identifier rubyid_block'>block</span>
@@ -3900,29 +4092,29 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-467
-468
-469
-470
-471
-472
-473
-474
-475
-476
-477
-478
-479
-480
-481
-482
 483
 484
 485
-486</pre>
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 467</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 483</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_date_time_picker_set_time'>date_time_picker_set_time</span><span class='lparen'>(</span><span class='id identifier rubyid_picker'>picker</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_local_time'>local_time</span> <span class='op'>=</span> <span class='kw'>case</span> <span class='id identifier rubyid_value'>value</span>
@@ -3964,23 +4156,23 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-452
-453
-454
-455
-456
-457
-458
-459
-460
-461
-462
-463
-464
-465</pre>
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 452</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 468</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_date_time_picker_time'>date_time_picker_time</span><span class='lparen'>(</span><span class='id identifier rubyid_picker'>picker</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_tm'>tm</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="LibUI/FFI.html" title="LibUI::FFI (module)">FFI</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="LibUI/FFI.html#TM-constant" title="LibUI::FFI::TM (constant)">TM</a></span></span><span class='period'>.</span><span class='id identifier rubyid_malloc'>malloc</span>
@@ -4016,12 +4208,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-221
-222
-223</pre>
+226
+227
+228</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 221</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 226</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_draw_clip'>draw_clip</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="LibUI/Path.html" title="LibUI::Path (class)">Path</a></span></span><span class='rparen'>)</span> <span class='op'>?</span> <span class='id identifier rubyid_path'>path</span><span class='period'>.</span><span class='id identifier rubyid_to_ptr'>to_ptr</span> <span class='op'>:</span> <span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
@@ -4046,13 +4238,13 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-210
-211
-212
-213</pre>
+215
+216
+217
+218</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 210</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 215</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_draw_fill'>draw_fill</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_brush'>brush</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="LibUI/Path.html" title="LibUI::Path (class)">Path</a></span></span><span class='rparen'>)</span> <span class='op'>?</span> <span class='id identifier rubyid_path'>path</span><span class='period'>.</span><span class='id identifier rubyid_to_ptr'>to_ptr</span> <span class='op'>:</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span>
@@ -4078,19 +4270,19 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-526
-527
-528
-529
-530
-531
-532
-533
-534
-535</pre>
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 526</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 542</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_draw_matrix_transform_point'>draw_matrix_transform_point</span><span class='lparen'>(</span><span class='id identifier rubyid_matrix'>matrix</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_matrix'>matrix</span> <span class='op'>=</span> <span class='id identifier rubyid_matrix'>matrix</span><span class='period'>.</span><span class='id identifier rubyid_to_ptr'>to_ptr</span> <span class='kw'>if</span> <span class='id identifier rubyid_matrix'>matrix</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="LibUI/Matrix.html" title="LibUI::Matrix (class)">Matrix</a></span></span><span class='rparen'>)</span>
@@ -4122,19 +4314,19 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-537
-538
-539
-540
-541
-542
-543
-544
-545
-546</pre>
+553
+554
+555
+556
+557
+558
+559
+560
+561
+562</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 537</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 553</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_draw_matrix_transform_size'>draw_matrix_transform_size</span><span class='lparen'>(</span><span class='id identifier rubyid_matrix'>matrix</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_matrix'>matrix</span> <span class='op'>=</span> <span class='id identifier rubyid_matrix'>matrix</span><span class='period'>.</span><span class='id identifier rubyid_to_ptr'>to_ptr</span> <span class='kw'>if</span> <span class='id identifier rubyid_matrix'>matrix</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="LibUI/Matrix.html" title="LibUI::Matrix (class)">Matrix</a></span></span><span class='rparen'>)</span>
@@ -4188,22 +4380,6 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-361
-362
-363
-364
-365
-366
-367
-368
-369
-370
-371
-372
-373
-374
-375
-376
 377
 378
 379
@@ -4213,10 +4389,26 @@ as soon as the callback returns.</p>
 383
 384
 385
-386</pre>
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 361</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 377</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_draw_new_text_layout'>draw_new_text_layout</span><span class='lparen'>(</span><span class='id identifier rubyid_string_or_params'>string_or_params</span><span class='comma'>,</span> <span class='label'>font:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>width:</span> <span class='op'>-</span><span class='int'>1</span><span class='comma'>,</span> <span class='label'>align:</span> <span class='const'><span class='object_link'><a href="#DrawTextAlignLeft-constant" title="LibUI::DrawTextAlignLeft (constant)">DrawTextAlignLeft</a></span></span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_string_or_params'>string_or_params</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_font'>font</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span>
@@ -4264,14 +4456,14 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-215
-216
-217
-218
-219</pre>
+220
+221
+222
+223
+224</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 215</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 220</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_draw_stroke'>draw_stroke</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_brush'>brush</span><span class='comma'>,</span> <span class='id identifier rubyid_stroke_params'>stroke_params</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="LibUI/Path.html" title="LibUI::Path (class)">Path</a></span></span><span class='rparen'>)</span> <span class='op'>?</span> <span class='id identifier rubyid_path'>path</span><span class='period'>.</span><span class='id identifier rubyid_to_ptr'>to_ptr</span> <span class='op'>:</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span>
@@ -4298,12 +4490,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-522
-523
-524</pre>
+538
+539
+540</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 522</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 538</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_draw_text_layout_extents'>draw_text_layout_extents</span><span class='lparen'>(</span><span class='id identifier rubyid_layout'>layout</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_outputs'>read_outputs</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>d</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='int'>2</span><span class='rparen'>)</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_layout'>layout</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -4328,12 +4520,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-225
-226
-227</pre>
+230
+231
+232</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 225</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 230</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_draw_transform'>draw_transform</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='comma'>,</span> <span class='id identifier rubyid_matrix'>matrix</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='comma'>,</span> <span class='id identifier rubyid_matrix'>matrix</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="LibUI/Matrix.html" title="LibUI::Matrix (class)">Matrix</a></span></span><span class='rparen'>)</span> <span class='op'>?</span> <span class='id identifier rubyid_matrix'>matrix</span><span class='period'>.</span><span class='id identifier rubyid_to_ptr'>to_ptr</span> <span class='op'>:</span> <span class='id identifier rubyid_matrix'>matrix</span><span class='rparen'>)</span>
@@ -4358,12 +4550,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-297
-298
-299</pre>
+302
+303
+304</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 297</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 302</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_editable_combobox_append'>editable_combobox_append</span><span class='lparen'>(</span><span class='id identifier rubyid_combobox'>combobox</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_combobox'>combobox</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -4388,12 +4580,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-301
-302
-303</pre>
+306
+307
+308</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 301</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 306</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_editable_combobox_set_text'>editable_combobox_set_text</span><span class='lparen'>(</span><span class='id identifier rubyid_combobox'>combobox</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_combobox'>combobox</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -4418,12 +4610,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-412
-413
-414</pre>
+428
+429
+430</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 412</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 428</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_editable_combobox_text'>editable_combobox_text</span><span class='lparen'>(</span><span class='id identifier rubyid_combobox'>combobox</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_combobox'>combobox</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -4448,12 +4640,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-269
-270
-271</pre>
+274
+275
+276</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 269</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 274</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_entry_set_text'>entry_set_text</span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -4478,12 +4670,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-400
-401
-402</pre>
+416
+417
+418</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 400</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 416</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_entry_text'>entry_text</span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -4508,14 +4700,14 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-355
-356
-357
-358
-359</pre>
+371
+372
+373
+374
+375</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 355</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 371</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_font_button_font'>font_button_font</span><span class='lparen'>(</span><span class='id identifier rubyid_button'>button</span><span class='comma'>,</span> <span class='id identifier rubyid_descriptor'>descriptor</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_button'>button</span><span class='comma'>,</span> <span class='id identifier rubyid_descriptor'>descriptor</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_descriptor'>descriptor</span>
@@ -4542,16 +4734,16 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-165
-166
-167
-168
-169
 170
-171</pre>
+171
+172
+173
+174
+175
+176</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 165</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 170</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_free_table_model'>free_table_model</span><span class='lparen'>(</span><span class='id identifier rubyid_model'>model</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='id identifier rubyid_model'>model</span><span class='period'>.</span><span class='id identifier rubyid_free'>free</span> <span class='kw'>if</span> <span class='id identifier rubyid_model'>model</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="LibUI/TableModel.html" title="LibUI::TableModel (class)">TableModel</a></span></span><span class='rparen'>)</span>
@@ -4602,16 +4794,16 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-110
-111
-112
-113
 114
 115
-116</pre>
+116
+117
+118
+119
+120</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 110</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 114</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_free_toolbar'>free_toolbar</span><span class='lparen'>(</span><span class='id identifier rubyid_toolbar'>toolbar</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_raise'>raise</span> <span class='const'>RuntimeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>detach toolbar from its window before freeing it</span><span class='tstring_end'>&#39;</span></span> <span class='kw'>if</span> <span class='const'>CallbackRegistry</span><span class='period'>.</span><span class='id identifier rubyid_toolbar_attached?'>toolbar_attached?</span><span class='lparen'>(</span><span class='id identifier rubyid_toolbar'>toolbar</span><span class='rparen'>)</span>
@@ -4640,12 +4832,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-281
-282
-283</pre>
+286
+287
+288</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 281</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 286</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_group_set_title'>group_set_title</span><span class='lparen'>(</span><span class='id identifier rubyid_group'>group</span><span class='comma'>,</span> <span class='id identifier rubyid_title'>title</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_group'>group</span><span class='comma'>,</span> <span class='id identifier rubyid_title'>title</span><span class='rparen'>)</span>
@@ -4670,12 +4862,12 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-408
-409
-410</pre>
+424
+425
+426</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 408</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 424</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_group_title'>group_title</span><span class='lparen'>(</span><span class='id identifier rubyid_group'>group</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_group'>group</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -4723,27 +4915,27 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-642
-643
-644
-645
-646
-647
-648
-649
-650
-651
-652
-653
-654
-655
-656
-657
 658
-659</pre>
+659
+660
+661
+662
+663
+664
+665
+666
+667
+668
+669
+670
+671
+672
+673
+674
+675</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 642</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 658</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_image_append'>image_append</span><span class='lparen'>(</span><span class='id identifier rubyid_image'>image</span><span class='comma'>,</span> <span class='id identifier rubyid_pixels'>pixels</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='rparen'>)</span>
   <span class='lbracket'>[</span><span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_each'>each</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_number'>number</span><span class='op'>|</span>
@@ -4805,30 +4997,30 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-662
-663
-664
-665
-666
-667
-668
-669
-670
-671
-672
-673
-674
-675
-676
-677
 678
 679
 680
 681
-682</pre>
+682
+683
+684
+685
+686
+687
+688
+689
+690
+691
+692
+693
+694
+695
+696
+697
+698</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 662</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 678</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_image_append_rgba'>image_append_rgba</span><span class='lparen'>(</span><span class='id identifier rubyid_image'>image</span><span class='comma'>,</span> <span class='id identifier rubyid_pixels'>pixels</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span> <span class='op'>=</span> <span class='id identifier rubyid_width'>width</span> <span class='op'>*</span> <span class='int'>4</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>pixels must be a String</span><span class='tstring_end'>&#39;</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_pixels'>pixels</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>String</span><span class='rparen'>)</span>
@@ -4850,6 +5042,48 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
     <span class='kw'>end</span>
   <span class='kw'>end</span>
   <span class='id identifier rubyid_image_append'>image_append</span><span class='lparen'>(</span><span class='id identifier rubyid_image'>image</span><span class='comma'>,</span> <span class='id identifier rubyid_converted'>converted</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="image_buffer_get_size-class_method">
+  
+    .<strong>image_buffer_get_size</strong>(buffer, *native_outputs)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+700
+701
+702
+703
+704
+705
+706
+707
+708</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 700</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_image_buffer_get_size'>image_buffer_get_size</span><span class='lparen'>(</span><span class='id identifier rubyid_buffer'>buffer</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_native_outputs'>native_outputs</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='kw'>super</span> <span class='kw'>unless</span> <span class='id identifier rubyid_native_outputs'>native_outputs</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+
+  <span class='kw'>if</span> <span class='id identifier rubyid_buffer'>buffer</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span> <span class='op'>||</span> <span class='id identifier rubyid_buffer'>buffer</span> <span class='op'>==</span> <span class='int'>0</span> <span class='op'>||</span> <span class='lparen'>(</span><span class='id identifier rubyid_buffer'>buffer</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Fiddle</span><span class='op'>::</span><span class='const'>Pointer</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_buffer'>buffer</span><span class='period'>.</span><span class='id identifier rubyid_null?'>null?</span><span class='rparen'>)</span>
+    <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>image buffer must not be null</span><span class='tstring_end'>&#39;</span></span>
+  <span class='kw'>end</span>
+
+  <span class='id identifier rubyid_read_outputs'>read_outputs</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>i</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='int'>2</span><span class='rparen'>)</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_buffer'>buffer</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -4880,15 +5114,15 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-685
-686
-687
-688
-689
-690</pre>
+711
+712
+713
+714
+715
+716</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 685</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 711</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_image_buffer_update'>image_buffer_update</span><span class='lparen'>(</span><span class='id identifier rubyid_buffer'>buffer</span><span class='comma'>,</span> <span class='id identifier rubyid_pixels'>pixels</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_native_stride'>native_stride</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>super</span> <span class='kw'>unless</span> <span class='id identifier rubyid_native_stride'>native_stride</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
@@ -4916,15 +5150,15 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-692
-693
-694
-695
-696
-697</pre>
+718
+719
+720
+721
+722
+723</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 692</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 718</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_image_buffer_update_rect'>image_buffer_update_rect</span><span class='lparen'>(</span><span class='id identifier rubyid_buffer'>buffer</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_pixels'>pixels</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_native_stride'>native_stride</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>super</span> <span class='kw'>unless</span> <span class='id identifier rubyid_native_stride'>native_stride</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
@@ -4952,14 +5186,14 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-634
-635
-636
-637
-638</pre>
+650
+651
+652
+653
+654</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 634</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 650</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_image_get_size'>image_get_size</span><span class='lparen'>(</span><span class='id identifier rubyid_image'>image</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_native_outputs'>native_outputs</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='const'><span class='object_link'><a href="LibUI/FFI.html" title="LibUI::FFI (module)">FFI</a></span></span><span class='period'>.</span><span class='id identifier rubyid_uiImageGetSize'>uiImageGetSize</span><span class='lparen'>(</span><span class='id identifier rubyid_image'>image</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_native_outputs'>native_outputs</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='id identifier rubyid_native_outputs'>native_outputs</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
@@ -4986,11 +5220,6 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-233
-234
-235
-236
-237
 238
 239
 240
@@ -5000,10 +5229,15 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
 244
 245
 246
-247</pre>
+247
+248
+249
+250
+251
+252</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 233</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 238</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_init'>init</span><span class='lparen'>(</span><span class='id identifier rubyid_opt'>opt</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='comment'># Allocate uiInitOptions if not provided
@@ -5040,12 +5274,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-273
-274
-275</pre>
+278
+279
+280</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 273</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 278</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_label_set_text'>label_set_text</span><span class='lparen'>(</span><span class='id identifier rubyid_label'>label</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_label'>label</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -5070,12 +5304,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-404
-405
-406</pre>
+420
+421
+422</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 404</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 420</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_label_text'>label_text</span><span class='lparen'>(</span><span class='id identifier rubyid_label'>label</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_label'>label</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -5100,14 +5334,14 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-349
-350
-351
-352
-353</pre>
+365
+366
+367
+368
+369</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 349</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 365</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_load_control_font'>load_control_font</span><span class='lparen'>(</span><span class='id identifier rubyid_descriptor'>descriptor</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_descriptor'>descriptor</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_descriptor'>descriptor</span>
@@ -5134,12 +5368,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-321
-322
-323</pre>
+326
+327
+328</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 321</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 326</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_menu_append_check_item'>menu_append_check_item</span><span class='lparen'>(</span><span class='id identifier rubyid_menu'>menu</span><span class='comma'>,</span> <span class='id identifier rubyid_name'>name</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_menu'>menu</span><span class='comma'>,</span> <span class='id identifier rubyid_name'>name</span><span class='rparen'>)</span>
@@ -5164,15 +5398,59 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-317
-318
-319</pre>
+322
+323
+324</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 317</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 322</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_menu_append_item'>menu_append_item</span><span class='lparen'>(</span><span class='id identifier rubyid_menu'>menu</span><span class='comma'>,</span> <span class='id identifier rubyid_name'>name</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_menu'>menu</span><span class='comma'>,</span> <span class='id identifier rubyid_name'>name</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="menu_item_set_shortcut-class_method">
+  
+    .<strong>menu_item_set_shortcut</strong>(item, key, modifiers)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 334</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_menu_item_set_shortcut'>menu_item_set_shortcut</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_key'>key</span><span class='comma'>,</span> <span class='id identifier rubyid_modifiers'>modifiers</span><span class='rparen'>)</span>
+  <span class='kw'>if</span> <span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>String</span><span class='rparen'>)</span>
+    <span class='kw'>unless</span> <span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_ascii_only?'>ascii_only?</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_match?'>match?</span><span class='lparen'>(</span><span class='tstring'><span class='regexp_beg'>/</span><span class='tstring_content'>\A[A-Za-z0-9]\z</span><span class='regexp_end'>/</span></span><span class='rparen'>)</span>
+      <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>shortcut key must be one ASCII letter or digit</span><span class='tstring_end'>&#39;</span></span>
+    <span class='kw'>end</span>
+
+    <span class='id identifier rubyid_key'>key</span> <span class='op'>=</span> <span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_upcase'>upcase</span><span class='period'>.</span><span class='id identifier rubyid_ord'>ord</span>
+  <span class='kw'>end</span>
+  <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_key'>key</span><span class='comma'>,</span> <span class='id identifier rubyid_modifiers'>modifiers</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -5194,12 +5472,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-329
-330
-331</pre>
+345
+346
+347</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 329</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 345</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_msg_box'>msg_box</span><span class='lparen'>(</span><span class='id identifier rubyid_parent'>parent</span><span class='comma'>,</span> <span class='id identifier rubyid_title'>title</span><span class='comma'>,</span> <span class='id identifier rubyid_description'>description</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_parent'>parent</span><span class='comma'>,</span> <span class='id identifier rubyid_title'>title</span><span class='comma'>,</span> <span class='id identifier rubyid_description'>description</span><span class='rparen'>)</span>
@@ -5224,12 +5502,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-333
-334
-335</pre>
+349
+350
+351</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 333</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 349</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_msg_box_error'>msg_box_error</span><span class='lparen'>(</span><span class='id identifier rubyid_parent'>parent</span><span class='comma'>,</span> <span class='id identifier rubyid_title'>title</span><span class='comma'>,</span> <span class='id identifier rubyid_description'>description</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_parent'>parent</span><span class='comma'>,</span> <span class='id identifier rubyid_title'>title</span><span class='comma'>,</span> <span class='id identifier rubyid_description'>description</span><span class='rparen'>)</span>
@@ -5254,12 +5532,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-313
-314
-315</pre>
+318
+319
+320</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 313</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 318</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_multiline_entry_append'>multiline_entry_append</span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -5284,12 +5562,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-309
-310
-311</pre>
+314
+315
+316</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 309</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 314</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_multiline_entry_set_text'>multiline_entry_set_text</span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -5314,12 +5592,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-416
-417
-418</pre>
+432
+433
+434</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 416</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 432</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_multiline_entry_text'>multiline_entry_text</span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -5344,16 +5622,16 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-124
-125
-126
-127
 128
 129
-130</pre>
+130
+131
+132
+133
+134</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 124</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 128</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_area'>new_area</span><span class='lparen'>(</span><span class='id identifier rubyid_handler'>handler</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_handler'>handler</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='id identifier rubyid_handler'>handler</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="LibUI/AreaHandler.html" title="LibUI::AreaHandler (class)">AreaHandler</a></span></span><span class='rparen'>)</span>
@@ -5382,12 +5660,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-337
-338
-339</pre>
+353
+354
+355</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 337</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 353</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_attributed_string'>new_attributed_string</span><span class='lparen'>(</span><span class='id identifier rubyid_initial_string'>initial_string</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_initial_string'>initial_string</span><span class='rparen'>)</span>
@@ -5412,12 +5690,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-249
-250
-251</pre>
+254
+255
+256</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 249</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 254</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_button'>new_button</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -5442,12 +5720,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-253
-254
-255</pre>
+258
+259
+260</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 253</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 258</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_checkbox'>new_checkbox</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -5472,12 +5750,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-285
-286
-287</pre>
+290
+291
+292</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 285</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 290</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_group'>new_group</span><span class='lparen'>(</span><span class='id identifier rubyid_title'>title</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_title'>title</span><span class='rparen'>)</span>
@@ -5502,12 +5780,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-277
-278
-279</pre>
+282
+283
+284</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 277</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 282</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_label'>new_label</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -5532,12 +5810,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-325
-326
-327</pre>
+330
+331
+332</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 325</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 330</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_menu'>new_menu</span><span class='lparen'>(</span><span class='id identifier rubyid_name'>name</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_name'>name</span><span class='rparen'>)</span>
@@ -5562,16 +5840,16 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-132
-133
-134
-135
 136
 137
-138</pre>
+138
+139
+140
+141
+142</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 132</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 136</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_scrolling_area'>new_scrolling_area</span><span class='lparen'>(</span><span class='id identifier rubyid_handler'>handler</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_handler'>handler</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='id identifier rubyid_handler'>handler</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="LibUI/AreaHandler.html" title="LibUI::AreaHandler (class)">AreaHandler</a></span></span><span class='rparen'>)</span>
@@ -5622,11 +5900,6 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-173
-174
-175
-176
-177
 178
 179
 180
@@ -5636,10 +5909,15 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
 184
 185
 186
-187</pre>
+187
+188
+189
+190
+191
+192</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 173</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 178</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_table'>new_table</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>model:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>row_background_color_model_column:</span> <span class='op'>-</span><span class='int'>1</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_model'>model</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span>
@@ -5698,18 +5976,18 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-155
-156
-157
-158
-159
 160
 161
 162
-163</pre>
+163
+164
+165
+166
+167
+168</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 155</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 160</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_table_model'>new_table_model</span><span class='lparen'>(</span><span class='id identifier rubyid_handler'>handler</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_handler'>handler</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='id identifier rubyid_handler'>handler</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="LibUI/TableModelHandler.html" title="LibUI::TableModelHandler (class)">TableModelHandler</a></span></span><span class='rparen'>)</span>
@@ -5740,12 +6018,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-345
-346
-347</pre>
+361
+362
+363</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 345</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 361</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_new_table_value_string'>new_table_value_string</span><span class='lparen'>(</span><span class='id identifier rubyid_str'>str</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_str'>str</span><span class='rparen'>)</span>
@@ -5770,12 +6048,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-420
-421
-422</pre>
+436
+437
+438</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 420</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 436</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_file'>open_file</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='label'>path:</span> <span class='kw'>true</span><span class='rparen'>)</span>
@@ -5800,12 +6078,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-424
-425
-426</pre>
+440
+441
+442</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 424</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 440</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_files'>open_files</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_path_array'>read_owned_path_array</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -5830,12 +6108,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-428
-429
-430</pre>
+444
+445
+446</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 428</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 444</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_folder'>open_folder</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='label'>path:</span> <span class='kw'>true</span><span class='rparen'>)</span>
@@ -5860,12 +6138,12 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
       <pre class="lines">
 
 
-432
-433
-434</pre>
+448
+449
+450</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 432</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 448</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_folders'>open_folders</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_path_array'>read_owned_path_array</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -5901,13 +6179,13 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-616
-617
-618
-619</pre>
+632
+633
+634
+635</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 616</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 632</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_type_features_add'>open_type_features_add</span><span class='lparen'>(</span><span class='id identifier rubyid_otf'>otf</span><span class='comma'>,</span> <span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_d'>d</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_d'>d</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_d'>d</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_s'>s</span><span class='op'>|</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>String</span><span class='rparen'>)</span> <span class='op'>?</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_ord'>ord</span> <span class='op'>:</span> <span class='id identifier rubyid_s'>s</span> <span class='rbrace'>}</span>
@@ -5933,29 +6211,29 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-699
-700
-701
-702
-703
-704
-705
-706
-707
-708
-709
-710
-711
-712
-713
-714
-715
-716
-717
-718</pre>
+725
+726
+727
+728
+729
+730
+731
+732
+733
+734
+735
+736
+737
+738
+739
+740
+741
+742
+743
+744</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 699</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 725</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_type_features_for_each'>open_type_features_for_each</span><span class='lparen'>(</span><span class='id identifier rubyid_features'>features</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='id identifier rubyid_enum_for'>enum_for</span><span class='lparen'>(</span><span class='id identifier rubyid___method__'>__method__</span><span class='comma'>,</span> <span class='id identifier rubyid_features'>features</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='id identifier rubyid_block_given?'>block_given?</span>
@@ -5997,16 +6275,16 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-626
-627
-628
-629
-630
-631
-632</pre>
+642
+643
+644
+645
+646
+647
+648</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 626</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 642</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_type_features_get'>open_type_features_get</span><span class='lparen'>(</span><span class='id identifier rubyid_otf'>otf</span><span class='comma'>,</span> <span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_d'>d</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_d'>d</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_d'>d</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_s'>s</span><span class='op'>|</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>String</span><span class='rparen'>)</span> <span class='op'>?</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_ord'>ord</span> <span class='op'>:</span> <span class='id identifier rubyid_s'>s</span> <span class='rbrace'>}</span>
@@ -6035,13 +6313,13 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-621
-622
-623
-624</pre>
+637
+638
+639
+640</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 621</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 637</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_type_features_remove'>open_type_features_remove</span><span class='lparen'>(</span><span class='id identifier rubyid_otf'>otf</span><span class='comma'>,</span> <span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_d'>d</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_d'>d</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_d'>d</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_s'>s</span><span class='op'>|</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>String</span><span class='rparen'>)</span> <span class='op'>?</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_ord'>ord</span> <span class='op'>:</span> <span class='id identifier rubyid_s'>s</span> <span class='rbrace'>}</span>
@@ -6067,10 +6345,6 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-44
-45
-46
-47
 48
 49
 50
@@ -6088,10 +6362,14 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
 62
 63
 64
-65</pre>
+65
+66
+67
+68
+69</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 44</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 48</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_queue_main'>queue_main</span><span class='lparen'>(</span><span class='id identifier rubyid_callback'>callback</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_callback'>callback</span> <span class='op'>=</span> <span class='id identifier rubyid_block'>block</span> <span class='kw'>if</span> <span class='id identifier rubyid_block'>block</span>
@@ -6135,12 +6413,12 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-305
-306
-307</pre>
+310
+311
+312</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 305</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 310</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_radio_buttons_append'>radio_buttons_append</span><span class='lparen'>(</span><span class='id identifier rubyid_radio_buttons'>radio_buttons</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_radio_buttons'>radio_buttons</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
@@ -6165,12 +6443,12 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-436
-437
-438</pre>
+452
+453
+454</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 436</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 452</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_save_file'>save_file</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='label'>path:</span> <span class='kw'>true</span><span class='rparen'>)</span>
@@ -6195,17 +6473,17 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-201
-202
-203
-204
-205
 206
 207
-208</pre>
+208
+209
+210
+211
+212
+213</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 201</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 206</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_table_append_checkbox_text_column'>table_append_checkbox_text_column</span><span class='lparen'>(</span><span class='id identifier rubyid_table'>table</span><span class='comma'>,</span> <span class='id identifier rubyid_name'>name</span><span class='comma'>,</span> <span class='id identifier rubyid_checkbox_column'>checkbox_column</span><span class='comma'>,</span>
                                       <span class='id identifier rubyid_checkbox_editable_column'>checkbox_editable_column</span><span class='comma'>,</span> <span class='id identifier rubyid_text_column'>text_column</span><span class='comma'>,</span>
@@ -6235,14 +6513,14 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-195
-196
-197
-198
-199</pre>
+200
+201
+202
+203
+204</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 195</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 200</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_table_append_image_text_column'>table_append_image_text_column</span><span class='lparen'>(</span><span class='id identifier rubyid_table'>table</span><span class='comma'>,</span> <span class='id identifier rubyid_name'>name</span><span class='comma'>,</span> <span class='id identifier rubyid_image_column'>image_column</span><span class='comma'>,</span> <span class='id identifier rubyid_text_column'>text_column</span><span class='comma'>,</span>
                                    <span class='id identifier rubyid_editable_column'>editable_column</span><span class='comma'>,</span> <span class='id identifier rubyid_options'>options</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>color_model_column:</span> <span class='kw'>nil</span><span class='rparen'>)</span>
@@ -6269,14 +6547,14 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-189
-190
-191
-192
-193</pre>
+194
+195
+196
+197
+198</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 189</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 194</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_table_append_text_column'>table_append_text_column</span><span class='lparen'>(</span><span class='id identifier rubyid_table'>table</span><span class='comma'>,</span> <span class='id identifier rubyid_name'>name</span><span class='comma'>,</span> <span class='id identifier rubyid_text_column'>text_column</span><span class='comma'>,</span> <span class='id identifier rubyid_editable_column'>editable_column</span><span class='comma'>,</span> <span class='id identifier rubyid_options'>options</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span>
                              <span class='label'>color_model_column:</span> <span class='kw'>nil</span><span class='rparen'>)</span>
@@ -6303,21 +6581,21 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-548
-549
-550
-551
-552
-553
-554
-555
-556
-557
-558
-559</pre>
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 548</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 564</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_table_get_selection'>table_get_selection</span><span class='lparen'>(</span><span class='id identifier rubyid_table'>table</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_selection'>selection</span> <span class='op'>=</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_table'>table</span><span class='rparen'>)</span>
@@ -6373,22 +6651,6 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-561
-562
-563
-564
-565
-566
-567
-568
-569
-570
-571
-572
-573
-574
-575
-576
 577
 578
 579
@@ -6407,10 +6669,26 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
 592
 593
 594
-595</pre>
+595
+596
+597
+598
+599
+600
+601
+602
+603
+604
+605
+606
+607
+608
+609
+610
+611</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 561</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 577</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_table_set_selection'>table_set_selection</span><span class='lparen'>(</span><span class='id identifier rubyid_table'>table</span><span class='comma'>,</span> <span class='id identifier rubyid_rows'>rows</span><span class='rparen'>)</span>
   <span class='kw'>unless</span> <span class='id identifier rubyid_rows'>rows</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Array</span><span class='rparen'>)</span>
@@ -6467,12 +6745,12 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-504
-505
-506</pre>
+520
+521
+522</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 504</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 520</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_table_value_color'>table_value_color</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_outputs'>read_outputs</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>d</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='int'>4</span><span class='rparen'>)</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_g'>g</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_a'>a</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='comma'>,</span> <span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_g'>g</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_a'>a</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -6497,12 +6775,12 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-448
-449
-450</pre>
+464
+465
+466</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 448</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 464</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_table_value_string'>table_value_string</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_borrowed_text'>read_borrowed_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -6527,10 +6805,6 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-67
-68
-69
-70
 71
 72
 73
@@ -6550,10 +6824,14 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
 87
 88
 89
-90</pre>
+90
+91
+92
+93
+94</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 67</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 71</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_timer'>timer</span><span class='lparen'>(</span><span class='id identifier rubyid_milliseconds'>milliseconds</span><span class='comma'>,</span> <span class='id identifier rubyid_callback'>callback</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_callback'>callback</span> <span class='op'>=</span> <span class='id identifier rubyid_block'>block</span> <span class='kw'>if</span> <span class='id identifier rubyid_block'>block</span>
@@ -6599,14 +6877,14 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-98
-99
-100
-101
-102</pre>
+102
+103
+104
+105
+106</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 98</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 102</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_toolbar_append_button'>toolbar_append_button</span><span class='lparen'>(</span><span class='id identifier rubyid_toolbar'>toolbar</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_item'>item</span> <span class='op'>=</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_toolbar'>toolbar</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span><span class='rparen'>)</span>
@@ -6633,14 +6911,14 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-104
-105
-106
-107
-108</pre>
+108
+109
+110
+111
+112</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 104</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 108</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_toolbar_append_toggle_button'>toolbar_append_toggle_button</span><span class='lparen'>(</span><span class='id identifier rubyid_toolbar'>toolbar</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_item'>item</span> <span class='op'>=</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_toolbar'>toolbar</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span><span class='rparen'>)</span>
@@ -6667,12 +6945,12 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-488
-489
-490</pre>
+504
+505
+506</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 488</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 504</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_toolbar_item_text'>toolbar_item_text</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -6697,12 +6975,12 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-492
-493
-494</pre>
+508
+509
+510</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 492</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 508</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_toolbar_item_tooltip'>toolbar_item_tooltip</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -6727,14 +7005,14 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-92
-93
-94
-95
-96</pre>
+96
+97
+98
+99
+100</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 92</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 96</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_uninit'>uninit</span>
   <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='kw'>super</span>
@@ -6761,12 +7039,12 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-229
-230
-231</pre>
+234
+235
+236</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 229</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 234</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_version'>version</span>
   <span class='kw'>super</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span>
@@ -6791,15 +7069,75 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-496
-497
-498</pre>
+512
+513
+514</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 496</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 512</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_window_content_size'>window_content_size</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_outputs'>read_outputs</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>i</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='int'>2</span><span class='rparen'>)</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="window_on_drop_files-class_method">
+  
+    .<strong>window_on_drop_files</strong>(window, &amp;block)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+152
+153
+154</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 152</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_window_on_drop_files'>window_on_drop_files</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_set_drop_handler'>set_drop_handler</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='comma'>,</span> <span class='symbol'>:uiWindowSetDropHandler</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#DropFormatFiles-constant" title="LibUI::DropFormatFiles (constant)">DropFormatFiles</a></span></span><span class='comma'>,</span> <span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="window_on_drop_text-class_method">
+  
+    .<strong>window_on_drop_text</strong>(window, &amp;block)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+156
+157
+158</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 156</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_window_on_drop_text'>window_on_drop_text</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_set_drop_handler'>set_drop_handler</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='comma'>,</span> <span class='symbol'>:uiWindowSetDropHandler</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#DropFormatText-constant" title="LibUI::DropFormatText (constant)">DropFormatText</a></span></span><span class='comma'>,</span> <span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -6871,17 +7209,17 @@ Coordinates are measured from the top left corner of the screen.</p>
       <pre class="lines">
 
 
-603
-604
-605
-606
-607
-608
-609
-610</pre>
+619
+620
+621
+622
+623
+624
+625
+626</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 603</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 619</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_window_position'>window_position</span><span class='lparen'>(</span><span class='id identifier rubyid_w'>w</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_x_ptr'>x_ptr</span> <span class='op'>=</span> <span class='const'>Fiddle</span><span class='op'>::</span><span class='const'>Pointer</span><span class='period'>.</span><span class='id identifier rubyid_malloc'>malloc</span><span class='lparen'>(</span><span class='const'>Fiddle</span><span class='op'>::</span><span class='const'>SIZEOF_INT</span><span class='comma'>,</span> <span class='const'>Fiddle</span><span class='op'>::</span><span class='const'>RUBY_FREE</span><span class='rparen'>)</span>
@@ -6911,12 +7249,12 @@ Coordinates are measured from the top left corner of the screen.</p>
       <pre class="lines">
 
 
-257
-258
-259</pre>
+262
+263
+264</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 257</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 262</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_window_set_title'>window_set_title</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='comma'>,</span> <span class='id identifier rubyid_title'>title</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='comma'>,</span> <span class='id identifier rubyid_title'>title</span><span class='rparen'>)</span>
@@ -6941,14 +7279,14 @@ Coordinates are measured from the top left corner of the screen.</p>
       <pre class="lines">
 
 
-118
-119
-120
-121
-122</pre>
+122
+123
+124
+125
+126</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 118</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 122</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_window_set_toolbar'>window_set_toolbar</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='comma'>,</span> <span class='id identifier rubyid_toolbar'>toolbar</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='comma'>,</span> <span class='id identifier rubyid_toolbar'>toolbar</span><span class='rparen'>)</span>
@@ -6975,12 +7313,12 @@ Coordinates are measured from the top left corner of the screen.</p>
       <pre class="lines">
 
 
-388
-389
-390</pre>
+404
+405
+406</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 388</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 404</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_window_title'>window_title</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_read_owned_text'>read_owned_text</span><span class='lparen'>(</span><span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -6995,7 +7333,7 @@ Coordinates are measured from the top left corner of the screen.</p>
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 13 02:41:57 2026 by
+  Generated on Sun Dec 13 02:51:56 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.0.10).
 </div>
