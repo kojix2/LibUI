@@ -27,6 +27,7 @@ directory containing its shared library. Windows may need the
 
 - C names become snake case without `ui`, as in `uiNewWindow` → `LibUI.new_window`. Raw bindings are in `LibUI::FFI`.
 - Size, position, color, and table selection getters return arrays. Date and time pickers use Ruby date and time values. Font getters return `LibUI::Font`.
+- `menu_item_set_shortcut` accepts an ASCII letter, digit, or native key code. Set shortcuts before creating the first window.
 - `open_files` and `open_folders` return arrays of paths or `nil` on cancellation.
 - `AreaHandler#on_scroll_event` supplies coordinates, deltas, and modifiers. Return `true` to consume the event or `false` or `nil` for native scrolling. Delta units vary by platform and device.
 - `area_on_drop_files` and `window_on_drop_files` pass arrays of paths.

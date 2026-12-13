@@ -331,6 +331,17 @@ module LibUI
       super(name)
     end
 
+    def menu_item_set_shortcut(item, key, modifiers)
+      if key.is_a?(String)
+        unless key.ascii_only? && key.match?(/\A[A-Za-z0-9]\z/)
+          raise ArgumentError, 'shortcut key must be one ASCII letter or digit'
+        end
+
+        key = key.upcase.ord
+      end
+      super(item, key, modifiers)
+    end
+
     def msg_box(parent, title, description = '')
       super(parent, title, description)
     end

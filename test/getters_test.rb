@@ -11,6 +11,21 @@ class GettersTest < Minitest::Test
     end
   end
 
+  def test_menu_item_set_shortcut_accepts_ascii_keys_and_native_codes
+    calls = []
+    primary = LibUI::ModifierPrimary
+    with_stub(:uiMenuItemSetShortcut, proc { |*args| calls << args }) do
+      LibUI.menu_item_set_shortcut(nil, 'S', primary)
+      LibUI.menu_item_set_shortcut(nil, 's', primary)
+      LibUI.menu_item_set_shortcut(nil, '7', primary)
+      LibUI.menu_item_set_shortcut(nil, LibUI::ExtKeyF1, 0)
+      assert_raises(ArgumentError) { LibUI.menu_item_set_shortcut(nil, 'SS', primary) }
+      assert_raises(ArgumentError) { LibUI.menu_item_set_shortcut(nil, "\u00E9", primary) }
+    end
+    assert_equal [[nil, 'S'.ord, primary], [nil, 'S'.ord, primary],
+                  [nil, '7'.ord, primary], [nil, LibUI::ExtKeyF1, 0]], calls
+  end
+
   def test_date_time_picker_time_returns_a_ruby_time
     with_stub(:uiDateTimePickerTime, proc do |_picker, tm|
       tm.tm_year = 124
