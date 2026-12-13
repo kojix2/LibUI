@@ -241,11 +241,9 @@ module LibUI
       err_ptr = super(opt) # uiInit returns const char* error or NULL on success
       return nil if err_ptr.null?
 
-      # Convert C string to Ruby string and free the error string per API contract
-      err_msg = err_ptr.to_s
-      free_init_error(err_ptr)
-      warn err_msg
-      nil
+      raise Error, err_ptr.to_s
+    ensure
+      free_init_error(err_ptr) if err_ptr && !err_ptr.null?
     end
 
     def new_button(text = '')

@@ -26,6 +26,27 @@ class LibUITest < Minitest::Test
     assert_nil LibUI.quit
   end
 
+  def test_init_raises_and_frees_native_error
+    ffi = LibUI::FFI
+    original_init = ffi.method(:uiInit)
+    original_free = ffi.method(:uiFreeInitError)
+    native_error = Fiddle::Pointer['Could not initialize libui']
+    freed_errors = []
+    ffi.singleton_class.send(:remove_method, :uiInit)
+    ffi.singleton_class.send(:remove_method, :uiFreeInitError)
+    ffi.define_singleton_method(:uiInit) { |_options| native_error }
+    ffi.define_singleton_method(:uiFreeInitError) { |pointer| freed_errors << pointer }
+
+    error = assert_raises(LibUI::Error) { LibUI.init }
+    assert_equal 'Could not initialize libui', error.message
+    assert_equal [native_error], freed_errors
+  ensure
+    ffi.singleton_class.send(:remove_method, :uiInit)
+    ffi.singleton_class.send(:remove_method, :uiFreeInitError)
+    ffi.define_singleton_method(:uiInit, original_init)
+    ffi.define_singleton_method(:uiFreeInitError, original_free)
+  end
+
   def test_basic_window
     init_libui
     assert_kind_of Fiddle::Pointer, (
@@ -106,8 +127,8 @@ class LibUITest < Minitest::Test
   private
 
   def init_libui
-    _, stderr = capture_io { assert_nil LibUI.init }
-    @initialized = stderr.empty?
-    assert_empty stderr
+    result = LibUI.init
+    @initialized = true
+    assert_nil result
   end
 end

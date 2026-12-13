@@ -5,6 +5,7 @@
 | Status | Current stable release | Development previews. No stable release date. |
 | Branch | [`0.2-stable`](https://github.com/kojix2/LibUI/tree/0.2-stable) | [`main`](https://github.com/kojix2/LibUI/tree/main) |
 | libui-ng | Stable builds | Experimental builds |
+| Initialization failure | Warns and returns `nil` | Raises `LibUI::Error` |
 | Text getters such as `label_text` | Fiddle pointers. Copy the text, then call `free_text`. | Ruby strings. LibUI frees the native text. |
 | File dialogs | Single selection via Fiddle pointers | Single selection as a string, multiple selection as an array, cancellation as `nil` |
 | Drawing and tables | Native structs and callbacks | Ruby helpers such as `Path`, `Brush`, `AreaHandler`, and `TableModel` |
