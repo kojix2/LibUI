@@ -87,6 +87,94 @@ class CallbackLifetimeTest < Minitest::Test
     end
   end
 
+  def test_area_file_drop_copies_paths_before_calling_the_ruby_block
+    area = Fiddle::Pointer.new(42)
+    path = Fiddle::Pointer["/example/file.rb\0"]
+    addresses = [path.to_i, 0].pack('J*')
+    native_paths = Fiddle::Pointer[addresses]
+    freed = []
+    received = nil
+    released_before_block = nil
+    disposition = nil
+    result = native_paths
+
+    registered = nil
+    register = proc do |target, formats, handler, user_data|
+      registered = [target, formats, handler.Size, user_data]
+      LibUI::DropStatusOK
+    end
+    with_ffi_stub(:uiAreaSetDropHandler, register) do
+      with_ffi_stub(:uiDropDataCopyFiles, proc { |_payload| result }) do
+        with_ffi_stub(:uiFreeTextArray, proc { |array| freed << array }) do
+          LibUI.area_on_drop_files(area) do |paths|
+            received = paths
+            released_before_block = freed.dup
+            raise 'drop callback failed' if disposition == :raise
+
+            disposition
+          end
+
+          roots = LibUI.const_get(:CallbackRegistry).instance_variable_get(:@global)
+          assert_equal [area, LibUI::DropFormatFiles, LibUI::FFI::DropHandler.size, nil], registered
+          drop = roots.values.first.first
+          assert_equal LibUI::DropAccepted, drop.call(0, 0, 0)
+          assert_equal ['/example/file.rb'], received
+          assert_equal [native_paths], released_before_block
+
+          disposition = false
+          assert_equal LibUI::DropRejected, drop.call(0, 0, 0)
+          assert_equal [native_paths, native_paths], freed
+
+          disposition = :raise
+          _out, error = capture_io { assert_equal LibUI::DropRejected, drop.call(0, 0, 0) }
+          assert_includes error, 'drop callback failed'
+          assert_equal [native_paths, native_paths, native_paths], freed
+
+          result = Fiddle::Pointer.new(0)
+          disposition = nil
+          received = nil
+          assert_equal LibUI::DropRejected, drop.call(0, 0, 0)
+          assert_nil received
+          assert_equal [native_paths, native_paths, native_paths], freed
+        end
+      end
+    end
+  end
+
+  def test_area_file_drop_keeps_each_registration_until_native_release
+    area = Fiddle::Pointer.new(42)
+    roots = LibUI.const_get(:CallbackRegistry).instance_variable_get(:@global)
+    status = LibUI::DropStatusOK
+    requests = []
+    register = proc do |target, formats, handler, user_data|
+      requests << [target, formats, handler, user_data]
+      status
+    end
+
+    with_ffi_stub(:uiAreaSetDropHandler, register) do
+      LibUI.area_on_drop_files(area) { |_paths| true }
+      first = roots.keys.first
+
+      status = LibUI::DropStatusNativeError
+      assert_raises(LibUI::Error) { LibUI.area_on_drop_files(area) { |_paths| true } }
+      assert_equal [first], roots.keys
+
+      status = LibUI::DropStatusOK
+      LibUI.area_on_drop_files(area) { |_paths| true }
+      second = roots.keys.last
+      assert_equal 2, roots.size
+
+      LibUI.area_on_drop_files(area)
+      assert_equal [area, LibUI::DropFormatNone, nil, nil], requests.last
+      assert_equal [first, second], roots.keys
+
+      roots.fetch(first).last.call(0)
+      assert_equal [second], roots.keys
+      roots.fetch(second).last.call(0)
+      assert_empty roots
+    end
+  end
+
   private
 
   def with_ffi_stub(name, replacement)

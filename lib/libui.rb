@@ -137,6 +137,21 @@ module LibUI
       area
     end
 
+    def area_on_drop_files(area, &block)
+      status = if block
+                 registration = Object.new
+                 handler = file_drop_handler(registration, block)
+                 FFI.uiAreaSetDropHandler(area, DropFormatFiles, handler, nil)
+               else
+                 FFI.uiAreaSetDropHandler(area, DropFormatNone, nil, nil)
+               end
+      raise Error, "could not set Area file drop handler (status #{status})" unless status == DropStatusOK
+
+      nil
+    ensure
+      CallbackRegistry.release_global(registration) if registration && status != DropStatusOK
+    end
+
     def new_table_model(handler)
       return super(handler) unless handler.is_a?(TableModelHandler)
 
@@ -776,6 +791,36 @@ module LibUI
       pointer.to_s.force_encoding(encoding)
     ensure
       free_text(pointer) if pointer && !pointer.null?
+    end
+
+    def file_drop_handler(registration, block)
+      pointer = Fiddle::TYPE_VOIDP
+      drop = Fiddle::Closure::BlockCaller.new(Fiddle::TYPE_INT, [pointer, pointer, pointer]) do |_info, payload, _data|
+        begin
+          paths = read_owned_path_array(FFI.uiDropDataCopyFiles(payload))
+          next DropRejected if paths.nil?
+
+          block.call(paths) == false ? DropRejected : DropAccepted
+        rescue StandardError => e
+          CallbackRegistry.report(e)
+          DropRejected
+        end
+      end
+
+      release = nil
+      release = Fiddle::Closure::BlockCaller.new(Fiddle::TYPE_VOID, [pointer]) do |_data|
+        CallbackRegistry.release_global(registration)
+        release.to_i
+      end
+
+      handler = FFI::DropHandler.malloc(Fiddle::RUBY_FREE)
+      handler.Size = FFI::DropHandler.size
+      handler.Drop = drop
+      handler.Over = nil
+      handler.Leave = nil
+      handler.ReleaseUserData = release
+      CallbackRegistry.global(registration, [drop, release])
+      handler
     end
 
     def read_owned_path_array(pointer)

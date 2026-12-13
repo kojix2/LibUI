@@ -140,6 +140,10 @@ or `false` or `nil` to use native scrolling. Delta units depend on the
 platform and input device. Call `on_scroll_event` without a block to
 remove the callback.
 
+`LibUI.area_on_drop_files(area) { |paths| ... }` receives dropped files as
+an array of Ruby path strings. Return `false` to reject the drop. Call
+`area_on_drop_files` without a block to remove the handler.
+
 ### Images
 
 Apart from library configuration, **`image_append_rgba` is the only procedural
