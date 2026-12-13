@@ -22,6 +22,39 @@ class AreaHandlerTest < Minitest::Test
     assert_raises(RuntimeError) { event.context.to_ptr }
   end
 
+  def test_draw_image_buffer_uses_the_whole_buffer_by_default
+    context = LibUI::DrawContext.new(123)
+    buffer = Fiddle::Pointer.new(456)
+    calls = []
+    with_ffi_stub(:uiDrawImageBuffer, proc { |pointer, *args| calls << [pointer.to_i, *args]; nil }) do
+      context.draw_image_buffer(buffer, 0, 0, 100, 50)
+      context.invalidate
+      assert_raises(RuntimeError) { context.draw_image_buffer(buffer, 0, 0, 100, 50) }
+    end
+
+    assert_equal [[123, buffer, 0, 0, 100, 50, LibUI::ImageBufferInterpolationSmooth]], calls
+  end
+
+  def test_draw_image_buffer_builds_native_crop_parameters
+    context = LibUI::DrawContext.new(123)
+    buffer = Fiddle::Pointer.new(456)
+    nearest = LibUI::ImageBufferInterpolationNearest
+    passed = nil
+    capture = proc do |pointer, image, params|
+      passed = [pointer.to_i, image, params.Size, params.SourceX, params.SourceY,
+                params.SourceWidth, params.SourceHeight, params.X, params.Y,
+                params.Width, params.Height, params.Interpolation]
+      nil
+    end
+    with_ffi_stub(:uiDrawImageBufferWithParams, capture) do
+      context.draw_image_buffer(buffer, 1.5, 2.5, 30, 40, source: [5, 6, 7, 8], interpolation: nearest)
+      assert_raises(TypeError) { context.draw_image_buffer(buffer, 0, 0, 100, 50, source: [0, 0, 8]) }
+    end
+
+    assert_equal [123, buffer, LibUI::FFI::DrawImageBufferParams.size, 5, 6, 7, 8,
+                  1.5, 2.5, 30.0, 40.0, nearest], passed
+  end
+
   def test_key_event_returns_handled_flag
     seen = nil
     handler = LibUI::AreaHandler.new(key_event: ->(event) { seen = event; true })

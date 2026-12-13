@@ -30,6 +30,10 @@ directory containing its shared library. Windows may need the
 - `AreaHandler#on_scroll_event` supplies coordinates, deltas, and modifiers. Return `true` to consume the event or `false` or `nil` for native scrolling. Delta units vary by platform and device.
 - `LibUI.area_on_drop_files(area) { |paths| ... }` supplies Ruby path strings. Return `false` to reject the drop. Omit the block to clear either Area handler.
 - `image_append` takes premultiplied RGBA. `image_append_rgba` converts straight RGBA from a copy.
+- `image_buffer_update` and `image_buffer_update_rect` take an RGBA byte string and a byte stride.
+  Keep the string unchanged during the call. Both return `true` on success.
+  `DrawContext#draw_image_buffer` accepts a `source: [x, y, width, height]` crop.
+  Call `free_image_buffer` before `uninit`.
 - `LibUI.version` identifies the loaded libui-ng build. `LibUI::VERSION` is the gem version.
 
 See the [drawing area](../examples/basic_area.rb), [text drawing](../examples/basic_draw_text.rb),

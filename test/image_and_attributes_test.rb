@@ -23,6 +23,19 @@ class ImageAndAttributesTest < Minitest::Test
     assert_equal [255, 128, 1, 128], original.bytes
   end
 
+  def test_image_buffer_update_uses_the_original_string_and_its_byte_length
+    pixels = "\u{00e9}\0\0\0\0\0\0"
+    calls = []
+    with_ffi_stub(:uiImageBufferUpdate, proc { |*args| calls << args; 1 }) do
+      assert_equal true, LibUI.image_buffer_update(nil, pixels, 4)
+      assert_equal 1, LibUI.image_buffer_update(nil, pixels, 4, 4)
+      assert_raises(TypeError) { LibUI.image_buffer_update(nil, pixels.bytes, 4) }
+      assert_raises(ArgumentError) { LibUI.image_buffer_update(nil, pixels, -1) }
+    end
+    assert_equal [[nil, pixels, 8, 4], [nil, pixels, 4, 4]], calls
+    assert_same pixels, calls.first[1]
+  end
+
   def test_feature_iteration_and_snapshot
     callback_result = nil
     with_ffi_stub(:uiOpenTypeFeaturesForEach, proc do |_features, callback, _data|

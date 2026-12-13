@@ -27,6 +27,24 @@ module LibUI
       LibUI.draw_image(to_ptr, image, x, y, width, height)
     end
 
+    def draw_image_buffer(buffer, x, y, width, height, source: nil,
+                          interpolation: ImageBufferInterpolationSmooth)
+      context = to_ptr
+      if source.nil?
+        return LibUI.draw_image_buffer(context, buffer, x, y, width, height, interpolation)
+      end
+      unless source.is_a?(Array) && source.size == 4 && source.all? { |value| value.is_a?(Integer) }
+        raise TypeError, 'source must be an array of four integers'
+      end
+
+      params = FFI::DrawImageBufferParams.malloc(Fiddle::RUBY_FREE)
+      params.Size = FFI::DrawImageBufferParams.size
+      params.SourceX, params.SourceY, params.SourceWidth, params.SourceHeight = source
+      params.X, params.Y, params.Width, params.Height = x, y, width, height
+      params.Interpolation = interpolation
+      LibUI.draw_image_buffer_with_params(context, buffer, params)
+    end
+
     def transform(matrix)
       LibUI.draw_transform(to_ptr, matrix)
     end

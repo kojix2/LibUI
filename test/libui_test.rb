@@ -79,8 +79,11 @@ class LibUITest < Minitest::Test
     assert_equal 1, height[0, Fiddle::SIZEOF_INT].unpack1('i!')
 
     pixels = [255, 0, 0, 255, 0, 128, 0, 128].pack('C*')
-    assert_equal 1, LibUI::FFI.uiImageBufferUpdate(buffer, pixels, pixels.bytesize, 8)
-    assert_equal 1, LibUI::FFI.uiImageBufferUpdateRect(buffer, 1, 0, 1, 1, pixels, 4, 4)
+    assert_equal 1, LibUI.image_buffer_update_rect(buffer, 1, 0, 1, 1, pixels, 4, 4)
+    assert_equal true, LibUI.image_buffer_update(buffer, pixels, 8)
+    assert_equal false, LibUI.image_buffer_update(buffer, pixels.byteslice(0, 7), 8)
+    assert_equal true, LibUI.image_buffer_update_rect(buffer, 1, 0, 1, 1, pixels, 4)
+    assert_equal false, LibUI.image_buffer_update_rect(buffer, 2, 0, 1, 1, pixels, 4)
   ensure
     LibUI::FFI.uiFreeImageBuffer(buffer) if buffer
   end

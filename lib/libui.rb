@@ -683,6 +683,21 @@ module LibUI
       image_append(image, converted, width, height, byte_stride)
     end
 
+    # Pass a byte stride with a String, or use the original native length and stride.
+    def image_buffer_update(buffer, pixels, byte_stride, *native_stride)
+      return super unless native_stride.empty?
+
+      byte_length = image_buffer_byte_length(pixels, byte_stride)
+      super(buffer, pixels, byte_length, byte_stride) == 1
+    end
+
+    def image_buffer_update_rect(buffer, x, y, width, height, pixels, byte_stride, *native_stride)
+      return super unless native_stride.empty?
+
+      byte_length = image_buffer_byte_length(pixels, byte_stride)
+      super(buffer, x, y, width, height, pixels, byte_length, byte_stride) == 1
+    end
+
     def open_type_features_for_each(features)
       return enum_for(__method__, features) unless block_given?
 
@@ -845,6 +860,14 @@ module LibUI
       return nil if pointer.nil? || pointer.null?
 
       pointer.to_s.force_encoding(Encoding::UTF_8)
+    end
+
+    def image_buffer_byte_length(pixels, byte_stride)
+      raise TypeError, 'pixels must be a String' unless pixels.is_a?(String)
+      raise TypeError, 'byte stride must be an Integer' unless byte_stride.is_a?(Integer)
+      raise ArgumentError, 'byte stride must be positive' unless byte_stride.positive?
+
+      pixels.bytesize
     end
 
     def read_outputs(format, count)
