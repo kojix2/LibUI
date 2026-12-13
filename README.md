@@ -3,7 +3,10 @@
 [![Tests](https://github.com/kojix2/LibUI/actions/workflows/test.yml/badge.svg)](https://github.com/kojix2/LibUI/actions/workflows/test.yml)
 [![Gem Version](https://img.shields.io/gem/v/libui)](https://rubygems.org/gems/libui)
 
-Ruby bindings for [libui-ng](https://github.com/libui-ng/libui-ng), a native GUI library for Windows, macOS, and Linux.
+Ruby bindings for libui-ng on Windows, macOS, and Linux.
+Published gems bundle binaries from [kojix2/libui-ng](https://github.com/kojix2/libui-ng), a fork of libui-ng.
+
+Install the stable 0.2.x series.
 
 ```sh
 gem install libui
