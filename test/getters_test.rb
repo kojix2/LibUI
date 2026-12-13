@@ -2,7 +2,7 @@ require 'test_helper'
 
 class GettersTest < Minitest::Test
   def test_date_time_picker_time_returns_a_ruby_time
-    with_ffi_stub(:uiDateTimePickerTime, proc do |_picker, tm|
+    with_stub(:uiDateTimePickerTime, proc do |_picker, tm|
       tm.tm_year = 124
       tm.tm_mon = 1
       tm.tm_mday = 29
@@ -21,7 +21,7 @@ class GettersTest < Minitest::Test
 
   def test_date_time_picker_set_time_accepts_ruby_date_values
     captured = nil
-    with_ffi_stub(:uiDateTimePickerSetTime, proc do |_picker, tm|
+    with_stub(:uiDateTimePickerSetTime, proc do |_picker, tm|
       captured = [tm.tm_year, tm.tm_mon, tm.tm_mday,
                   tm.tm_hour, tm.tm_min, tm.tm_sec,
                   tm.tm_wday, tm.tm_yday, tm.tm_isdst]
@@ -48,56 +48,50 @@ class GettersTest < Minitest::Test
   end
 
   def test_file_dialogs_copy_paths_and_free_native_text
-    ffi = LibUI::FFI
-    original_free = ffi.method(:uiFreeText)
+    path = "/example/caf\u00E9.rb".encode(Encoding::ISO_8859_1)
+    native_path = Fiddle::Pointer[path + "\0"]
     freed = []
-    ffi.singleton_class.send(:remove_method, :uiFreeText)
-    ffi.define_singleton_method(:uiFreeText) { |pointer| freed << pointer }
 
-    { open_file: :uiOpenFile, open_folder: :uiOpenFolder,
-      save_file: :uiSaveFile }.each do |ruby_name, c_name|
-      original_dialog = ffi.method(c_name)
-      pointer = Fiddle::Pointer.malloc(16, Fiddle::RUBY_FREE)
-      pointer[0, 8] = "path.rb\0"
-      ffi.singleton_class.send(:remove_method, c_name)
-      ffi.define_singleton_method(c_name) { |_window| pointer }
+    with_stub(:file_path_encoding, proc { path.encoding }, receiver: LibUI) do
+      with_stub(:uiFreeText, proc { |pointer| freed << pointer }) do
+        { open_file: :uiOpenFile, open_folder: :uiOpenFolder,
+          save_file: :uiSaveFile }.each do |name, native_name|
+          result = native_path
+          with_stub(native_name, proc { |_window| result }) do
+            actual = LibUI.public_send(name, nil)
+            assert_equal path, actual
+            assert_equal path.encoding, actual.encoding
 
-      assert_equal 'path.rb', LibUI.public_send(ruby_name, nil)
-      assert_equal Encoding::UTF_8, LibUI.public_send(ruby_name, nil).encoding
-      assert_equal 2, freed.count(pointer)
-
-      ffi.singleton_class.send(:remove_method, c_name)
-      ffi.define_singleton_method(c_name) { |_window| Fiddle::Pointer.new(0) }
-      assert_nil LibUI.public_send(ruby_name, nil)
-      assert_equal 2, freed.count(pointer)
-    ensure
-      if original_dialog
-        ffi.singleton_class.send(:remove_method, c_name)
-        ffi.define_singleton_method(c_name, original_dialog)
+            result = Fiddle::Pointer.new(0)
+            assert_nil LibUI.public_send(name, nil)
+          end
+        end
       end
     end
-  ensure
-    if original_free
-      ffi.singleton_class.send(:remove_method, :uiFreeText)
-      ffi.define_singleton_method(:uiFreeText, original_free)
-    end
+
+    assert_equal [native_path, native_path, native_path], freed
   end
 
   def test_multiple_selection_dialogs_copy_paths_and_free_each_array_once
-    paths = ['/example/first.rb', '/example/second.rb']
+    encoding = Encoding::ISO_8859_1
+    paths = ["/example/caf\u00E9.rb", '/example/second.rb'].map { |path| path.encode(encoding) }
     strings = paths.map { |path| Fiddle::Pointer[path + "\0"] }
     addresses = (strings.map(&:to_i) + [0]).pack('J*')
     native_paths = Fiddle::Pointer[addresses]
     freed = []
 
-    with_ffi_stub(:uiFreeTextArray, proc { |pointer| freed << pointer }) do
-      { open_files: :uiOpenFiles, open_folders: :uiOpenFolders }.each do |name, native_name|
-        result = native_paths
-        with_ffi_stub(native_name, proc { |_window| result }) do
-          assert_equal paths, LibUI.public_send(name, nil)
+    with_stub(:file_path_encoding, proc { encoding }, receiver: LibUI) do
+      with_stub(:uiFreeTextArray, proc { |pointer| freed << pointer }) do
+        { open_files: :uiOpenFiles, open_folders: :uiOpenFolders }.each do |name, native_name|
+          result = native_paths
+          with_stub(native_name, proc { |_window| result }) do
+            actual = LibUI.public_send(name, nil)
+            assert_equal paths, actual
+            assert_equal [encoding, encoding], actual.map(&:encoding)
 
-          result = Fiddle::Pointer.new(0)
-          assert_nil LibUI.public_send(name, nil)
+            result = Fiddle::Pointer.new(0)
+            assert_nil LibUI.public_send(name, nil)
+          end
         end
       end
     end
@@ -105,18 +99,35 @@ class GettersTest < Minitest::Test
     assert_equal [native_paths, native_paths], freed
   end
 
+  def test_label_text_remains_utf8
+    native_text = Fiddle::Pointer["\u00E9\0"]
+
+    with_stub(:file_path_encoding, proc { Encoding::ISO_8859_1 }, receiver: LibUI) do
+      with_stub(:uiFreeText, proc { |_pointer| }) do
+        with_stub(:uiLabelText, proc { |_label| native_text }) do
+          actual = LibUI.label_text(nil)
+          assert_equal "\u00E9", actual
+          assert_equal Encoding::UTF_8, actual.encoding
+        end
+      end
+    end
+  end
+
   private
 
-  def with_ffi_stub(name, replacement)
-    ffi = LibUI::FFI
-    original = ffi.method(name)
-    ffi.singleton_class.send(:remove_method, name)
-    ffi.define_singleton_method(name, &replacement)
+  def with_stub(name, replacement, receiver: LibUI::FFI)
+    singleton = receiver.singleton_class
+    original = receiver.method(name)
+    visibility = singleton.private_method_defined?(name) ? :private : :public
+    singleton.send(:remove_method, name)
+    receiver.define_singleton_method(name, &replacement)
+    singleton.send(visibility, name)
     yield
   ensure
     if original
-      ffi.singleton_class.send(:remove_method, name)
-      ffi.define_singleton_method(name, original)
+      singleton.send(:remove_method, name)
+      receiver.define_singleton_method(name, original)
+      singleton.send(visibility, name)
     end
   end
 end

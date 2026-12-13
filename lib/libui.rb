@@ -405,7 +405,7 @@ module LibUI
     end
 
     def open_file(window)
-      read_owned_text(super(window))
+      read_owned_text(super(window), path: true)
     end
 
     def open_files(window)
@@ -413,7 +413,7 @@ module LibUI
     end
 
     def open_folder(window)
-      read_owned_text(super(window))
+      read_owned_text(super(window), path: true)
     end
 
     def open_folders(window)
@@ -421,7 +421,7 @@ module LibUI
     end
 
     def save_file(window)
-      read_owned_text(super(window))
+      read_owned_text(super(window), path: true)
     end
 
     def attribute_family(attribute)
@@ -763,10 +763,17 @@ module LibUI
       free_font_descriptor(descriptor) if filled
     end
 
-    def read_owned_text(pointer)
+    def file_path_encoding
+      return Encoding::UTF_8 if Fiddle::WINDOWS || RbConfig::CONFIG['host_os'].include?('darwin')
+
+      Encoding.find('filesystem')
+    end
+
+    def read_owned_text(pointer, path: false)
       return nil if pointer.nil? || pointer.null?
 
-      pointer.to_s.force_encoding(Encoding::UTF_8)
+      encoding = path ? file_path_encoding : Encoding::UTF_8
+      pointer.to_s.force_encoding(encoding)
     ensure
       free_text(pointer) if pointer && !pointer.null?
     end
@@ -774,11 +781,7 @@ module LibUI
     def read_owned_path_array(pointer)
       return nil if pointer.nil? || pointer.null?
 
-      encoding = if Fiddle::WINDOWS || RbConfig::CONFIG['host_os'].include?('darwin')
-                   Encoding::UTF_8
-                 else
-                   Encoding.find('filesystem')
-                 end
+      encoding = file_path_encoding
       paths = []
       offset = 0
       loop do
