@@ -93,9 +93,12 @@ class LibUITest < Minitest::Test
     buffer = LibUI::FFI.uiNewImageBuffer(2, 1, LibUI::ImageBufferRGBA8Straight)
     refute buffer.null?
 
+    assert_equal [2, 1], LibUI.image_buffer_get_size(buffer)
+    assert_raises(ArgumentError) { LibUI.image_buffer_get_size(Fiddle::Pointer.new(0)) }
+
     width = Fiddle::Pointer.malloc(Fiddle::SIZEOF_INT, Fiddle::RUBY_FREE)
     height = Fiddle::Pointer.malloc(Fiddle::SIZEOF_INT, Fiddle::RUBY_FREE)
-    LibUI::FFI.uiImageBufferGetSize(buffer, width, height)
+    LibUI.image_buffer_get_size(buffer, width, height)
     assert_equal 2, width[0, Fiddle::SIZEOF_INT].unpack1('i!')
     assert_equal 1, height[0, Fiddle::SIZEOF_INT].unpack1('i!')
 

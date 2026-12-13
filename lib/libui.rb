@@ -681,6 +681,16 @@ module LibUI
       image_append(image, converted, width, height, byte_stride)
     end
 
+    def image_buffer_get_size(buffer, *native_outputs)
+      return super unless native_outputs.empty?
+
+      if buffer.nil? || buffer == 0 || (buffer.is_a?(Fiddle::Pointer) && buffer.null?)
+        raise ArgumentError, 'image buffer must not be null'
+      end
+
+      read_outputs('i', 2) { |width, height| super(buffer, width, height) }
+    end
+
     # Pass a byte stride with a String, or use the original native length and stride.
     def image_buffer_update(buffer, pixels, byte_stride, *native_stride)
       return super unless native_stride.empty?

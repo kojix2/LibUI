@@ -33,6 +33,7 @@ directory containing its shared library. Windows may need the
 - `image_append` takes premultiplied RGBA. `image_append_rgba` converts straight RGBA from a copy.
 - `image_buffer_update` and `image_buffer_update_rect` take an RGBA byte string and a byte stride.
   Keep the string unchanged during the call. Both return `true` on success.
+  `image_buffer_get_size` returns pixel dimensions as `[width, height]`.
   `DrawContext#draw_image_buffer` accepts a `source: [x, y, width, height]` crop.
   Call `free_image_buffer` before `uninit`.
 - `LibUI.version` identifies the loaded libui-ng build. `LibUI::VERSION` is the gem version.
