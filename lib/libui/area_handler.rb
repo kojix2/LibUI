@@ -55,18 +55,19 @@ module LibUI
                             :count, :modifiers, :held_1_to_64, keyword_init: true)
     KeyEvent = Struct.new(:key, :ext_key, :modifier, :modifiers, :up,
                           keyword_init: true)
+    ScrollEvent = Struct.new(:x, :y, :delta_x, :delta_y, :modifiers, keyword_init: true)
 
     def initialize(draw: nil, mouse_event: nil, mouse_crossed: nil,
-                   drag_broken: nil, key_event: nil)
+                   drag_broken: nil, key_event: nil, scroll_event: nil)
       @handlers = { draw: draw, mouse_event: mouse_event,
                     mouse_crossed: mouse_crossed, drag_broken: drag_broken,
                     key_event: key_event }
       @native = FFI::AreaHandler.malloc
       @native.to_ptr.free = Fiddle::RUBY_FREE
-      @native.ScrollEvent = nil
       @native.UserData = nil
       @closures = {}
       install_callbacks
+      set_scroll_event_handler(scroll_event)
     end
 
     def to_ptr
@@ -98,7 +99,29 @@ module LibUI
       self
     end
 
+    def on_scroll_event(&block)
+      set_scroll_event_handler(block)
+      self
+    end
+
     private
+
+    def set_scroll_event_handler(handler)
+      @handlers[:scroll_event] = handler
+      unless handler
+        @native.ScrollEvent = nil
+        return
+      end
+
+      pointer = Fiddle::TYPE_VOIDP
+      @closures[:scroll_event] ||= callback(Fiddle::TYPE_INT, [pointer, pointer, pointer]) do |_handler, _area, event_ptr|
+        native = FFI::AreaScrollEvent.new(event_ptr)
+        event = ScrollEvent.new(x: native.X, y: native.Y, delta_x: native.DeltaX,
+                                delta_y: native.DeltaY, modifiers: native.Modifiers)
+        @handlers[:scroll_event]&.call(event) ? 1 : 0
+      end
+      @native.ScrollEvent = @closures[:scroll_event]
+    end
 
     def install_callbacks
       pointer = Fiddle::TYPE_VOIDP

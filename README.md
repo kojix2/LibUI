@@ -134,6 +134,12 @@ See [basic_area.rb](examples/basic_area.rb),
 [basic_draw_text.rb](examples/basic_draw_text.rb), and
 [basic_table.rb](examples/basic_table.rb) for complete programs.
 
+`AreaHandler#on_scroll_event` receives a `ScrollEvent` with `x`, `y`,
+`delta_x`, `delta_y`, and `modifiers`. Return `true` to consume the event
+or `false` or `nil` to use native scrolling. Delta units depend on the
+platform and input device. Call `on_scroll_event` without a block to
+remove the callback.
+
 ### Images
 
 Apart from library configuration, **`image_append_rgba` is the only procedural

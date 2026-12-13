@@ -36,6 +36,48 @@ class AreaHandlerTest < Minitest::Test
     assert seen.up
   end
 
+  def test_scroll_event_copies_native_values_and_returns_handled_flag
+    seen = nil
+    handler = LibUI::AreaHandler.new(scroll_event: ->(event) { seen = event; true })
+    native = LibUI::FFI::AreaScrollEvent.malloc(Fiddle::RUBY_FREE)
+    native.X = 12.5
+    native.Y = 34.25
+    native.DeltaX = -0.5
+    native.DeltaY = 1.25
+    native.Modifiers = LibUI::ModifierShift | LibUI::ModifierCtrl
+
+    callback = handler.instance_variable_get(:@closures)[:scroll_event]
+    assert_equal 1, callback.call(0, 0, native.to_ptr.to_i)
+    native.DeltaY = 0.0
+    assert_instance_of LibUI::AreaHandler::ScrollEvent, seen
+    assert_equal [12.5, 34.25, -0.5, 1.25, LibUI::ModifierShift | LibUI::ModifierCtrl], seen.to_a
+  end
+
+  def test_scroll_event_can_be_replaced_and_cleared_during_dispatch
+    handler = LibUI::AreaHandler.new
+    native_handler = LibUI::FFI::AreaHandler.new(handler.to_ptr)
+    native_event = LibUI::FFI::AreaScrollEvent.malloc(Fiddle::RUBY_FREE)
+    assert native_handler.ScrollEvent.null?
+
+    assert_same handler, handler.on_scroll_event { false }
+    callback = handler.instance_variable_get(:@closures)[:scroll_event]
+    assert_equal callback.to_i, native_handler.ScrollEvent.to_i
+    assert_equal 0, callback.call(0, 0, native_event.to_ptr.to_i)
+
+    handler.on_scroll_event { nil }
+    assert_equal callback.to_i, native_handler.ScrollEvent.to_i
+    assert_equal 0, callback.call(0, 0, native_event.to_ptr.to_i)
+
+    handler.on_scroll_event do
+      handler.on_scroll_event
+      true
+    end
+    assert_equal 1, callback.call(0, 0, native_event.to_ptr.to_i)
+    assert native_handler.ScrollEvent.null?
+    assert_same callback, handler.instance_variable_get(:@closures)[:scroll_event]
+    assert_equal 0, callback.call(0, 0, native_event.to_ptr.to_i)
+  end
+
   def test_area_keeps_handler_until_destroyed
     native_area = Fiddle::Pointer.malloc(8)
     destroyed = nil
