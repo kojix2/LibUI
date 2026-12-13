@@ -45,6 +45,20 @@ class LibUITest < Minitest::Test
     LibUI.control_destroy(main_window) if main_window && !main_window.null?
   end
 
+  def test_image_get_size_returns_logical_dimensions
+    init_libui
+    image = LibUI.new_image(64.5, 32.25)
+    assert_equal [64.5, 32.25], LibUI.image_get_size(image)
+
+    width = Fiddle::Pointer.malloc(Fiddle::SIZEOF_DOUBLE, Fiddle::RUBY_FREE)
+    height = Fiddle::Pointer.malloc(Fiddle::SIZEOF_DOUBLE, Fiddle::RUBY_FREE)
+    LibUI.image_get_size(image, width, height)
+    assert_equal 64.5, width[0, Fiddle::SIZEOF_DOUBLE].unpack1('d')
+    assert_equal 32.25, height[0, Fiddle::SIZEOF_DOUBLE].unpack1('d')
+  ensure
+    LibUI.free_image(image) if image && !image.null?
+  end
+
   def test_ffi_image_buffer
     init_libui
     buffer = LibUI::FFI.uiNewImageBuffer(2, 1, LibUI::ImageBufferRGBA8Straight)

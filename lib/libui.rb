@@ -618,6 +618,12 @@ module LibUI
       value[0, Fiddle::SIZEOF_INT].unpack1('L')
     end
 
+    def image_get_size(image, *native_outputs)
+      return FFI.uiImageGetSize(image, *native_outputs) unless native_outputs.empty?
+
+      read_outputs('d', 2) { |width, height| super(image, width, height) }
+    end
+
     # The native function copies the pixels before returning. The input must be
     # premultiplied RGBA, with rows separated by byte_stride bytes.
     def image_append(image, pixels, width, height, byte_stride)
