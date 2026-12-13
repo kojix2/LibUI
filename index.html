@@ -178,6 +178,11 @@ Ruby rows and their libui-ng column types:</p>
 <p>See <a href="examples/basic_area.rb">basic_area.rb</a>,
 <a href="examples/basic_draw_text.rb">basic_draw_text.rb</a>, and
 <a href="examples/basic_table.rb">basic_table.rb</a> for complete programs.</p>
+<p><code>AreaHandler#on_scroll_event</code> receives a <code>ScrollEvent</code> with <code>x</code>, <code>y</code>,
+<code>delta_x</code>, <code>delta_y</code>, and <code>modifiers</code>. Return <code>true</code> to consume the event
+or <code>false</code> or <code>nil</code> to use native scrolling. Delta units depend on the
+platform and input device. Call <code>on_scroll_event</code> without a block to
+remove the callback.</p>
 <h3 id="Images">Images</h3>
 <p>Apart from library configuration, <strong><code>image_append_rgba</code> is the only procedural
 helper without a direct C counterpart</strong>. The C API's <code>uiImageAppend</code> requires
@@ -216,7 +221,7 @@ Bug reports and pull requests are welcome in the
 <p><a href="LICENSE.txt">MIT</a></p></div></div>
 
       <div id="footer">
-  Generated on Sun Dec 13 00:29:58 2026 by
+  Generated on Sun Dec 13 00:37:51 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.0.10).
 </div>
