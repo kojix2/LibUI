@@ -2041,6 +2041,50 @@
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#image_buffer_update-class_method" title="image_buffer_update (class method)">.<strong>image_buffer_update</strong>(buffer, pixels, byte_stride, *native_stride)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Pass a byte stride with a String, or use the original native length and stride.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#image_buffer_update_rect-class_method" title="image_buffer_update_rect (class method)">.<strong>image_buffer_update_rect</strong>(buffer, x, y, width, height, pixels, byte_stride, *native_stride)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#image_get_size-class_method" title="image_get_size (class method)">.<strong>image_get_size</strong>(image, *native_outputs)  &#x21d2; Object </a>
     
 
@@ -3394,15 +3438,15 @@
       <pre class="lines">
 
 
-707
-708
-709
-710
-711
-712</pre>
+722
+723
+724
+725
+726
+727</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 707</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 722</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_attribute_features'>attribute_features</span><span class='lparen'>(</span><span class='id identifier rubyid_attribute'>attribute</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_borrowed'>borrowed</span> <span class='op'>=</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_attribute'>attribute</span><span class='rparen'>)</span>
@@ -3512,29 +3556,29 @@ as soon as the callback returns.</p>
       <pre class="lines">
 
 
-716
-717
-718
-719
-720
-721
-722
-723
-724
-725
-726
-727
-728
-729
-730
 731
 732
 733
 734
-735</pre>
+735
+736
+737
+738
+739
+740
+741
+742
+743
+744
+745
+746
+747
+748
+749
+750</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 716</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 731</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_attributed_string_for_each_attribute'>attributed_string_for_each_attribute</span><span class='lparen'>(</span><span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='id identifier rubyid_enum_for'>enum_for</span><span class='lparen'>(</span><span class='id identifier rubyid___method__'>__method__</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='id identifier rubyid_block_given?'>block_given?</span>
@@ -4813,6 +4857,87 @@ premultiplied RGBA, with rows separated by byte_stride bytes.</p>
 </div>
     
       <div class="method_details ">
+  <h3 class="signature " id="image_buffer_update-class_method">
+  
+    .<strong>image_buffer_update</strong>(buffer, pixels, byte_stride, *native_stride)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Pass a byte stride with a String, or use the original native length and stride.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+687
+688
+689
+690
+691
+692</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 687</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_image_buffer_update'>image_buffer_update</span><span class='lparen'>(</span><span class='id identifier rubyid_buffer'>buffer</span><span class='comma'>,</span> <span class='id identifier rubyid_pixels'>pixels</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_native_stride'>native_stride</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='kw'>super</span> <span class='kw'>unless</span> <span class='id identifier rubyid_native_stride'>native_stride</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+
+  <span class='id identifier rubyid_byte_length'>byte_length</span> <span class='op'>=</span> <span class='id identifier rubyid_image_buffer_byte_length'>image_buffer_byte_length</span><span class='lparen'>(</span><span class='id identifier rubyid_pixels'>pixels</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='rparen'>)</span>
+  <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_buffer'>buffer</span><span class='comma'>,</span> <span class='id identifier rubyid_pixels'>pixels</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_length'>byte_length</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='rparen'>)</span> <span class='op'>==</span> <span class='int'>1</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="image_buffer_update_rect-class_method">
+  
+    .<strong>image_buffer_update_rect</strong>(buffer, x, y, width, height, pixels, byte_stride, *native_stride)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+694
+695
+696
+697
+698
+699</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 694</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_image_buffer_update_rect'>image_buffer_update_rect</span><span class='lparen'>(</span><span class='id identifier rubyid_buffer'>buffer</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_pixels'>pixels</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_native_stride'>native_stride</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='kw'>super</span> <span class='kw'>unless</span> <span class='id identifier rubyid_native_stride'>native_stride</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+
+  <span class='id identifier rubyid_byte_length'>byte_length</span> <span class='op'>=</span> <span class='id identifier rubyid_image_buffer_byte_length'>image_buffer_byte_length</span><span class='lparen'>(</span><span class='id identifier rubyid_pixels'>pixels</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='rparen'>)</span>
+  <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_buffer'>buffer</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_pixels'>pixels</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_length'>byte_length</span><span class='comma'>,</span> <span class='id identifier rubyid_byte_stride'>byte_stride</span><span class='rparen'>)</span> <span class='op'>==</span> <span class='int'>1</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
   <h3 class="signature " id="image_get_size-class_method">
   
     .<strong>image_get_size</strong>(image, *native_outputs)  &#x21d2; <tt>Object</tt> 
@@ -5812,29 +5937,29 @@ See <a href="https://github.com/ruby/fiddle/issues/96">https://github.com/ruby/f
       <pre class="lines">
 
 
-686
-687
-688
-689
-690
-691
-692
-693
-694
-695
-696
-697
-698
-699
-700
 701
 702
 703
 704
-705</pre>
+705
+706
+707
+708
+709
+710
+711
+712
+713
+714
+715
+716
+717
+718
+719
+720</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 686</span>
+      <pre class="code"><span class="info file"># File 'lib/libui.rb', line 701</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_open_type_features_for_each'>open_type_features_for_each</span><span class='lparen'>(</span><span class='id identifier rubyid_features'>features</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='id identifier rubyid_enum_for'>enum_for</span><span class='lparen'>(</span><span class='id identifier rubyid___method__'>__method__</span><span class='comma'>,</span> <span class='id identifier rubyid_features'>features</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='id identifier rubyid_block_given?'>block_given?</span>
@@ -6874,7 +6999,7 @@ Coordinates are measured from the top left corner of the screen.</p>
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 13 02:25:48 2026 by
+  Generated on Sun Dec 13 02:34:16 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.0.10).
 </div>
