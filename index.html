@@ -133,7 +133,8 @@ a block or <code>Proc</code>; LibUI retains them for the native owner's lifetime
 <p>Native controls, images, attributes, and text layouts are still represented by
 Fiddle pointers. Common getters and setters use Ruby values:</p>
 <ul>
-<li>Text and file dialog results are strings; a canceled file dialog returns <code>nil</code>.</li>
+<li>Text and single-selection file dialog results are strings. <code>open_files</code> and
+<code>open_folders</code> return arrays of paths. A canceled file dialog returns <code>nil</code>.</li>
 <li>Size, position, color, and table selection results are arrays.</li>
 <li>Date and time picker methods use Ruby <code>Time</code>, <code>DateTime</code>, or <code>Date</code> values.</li>
 <li>Font getters return <code>LibUI::Font</code> values.</li>
@@ -215,7 +216,7 @@ Bug reports and pull requests are welcome in the
 <p><a href="LICENSE.txt">MIT</a></p></div></div>
 
       <div id="footer">
-  Generated on Sat Dec 12 12:19:01 2026 by
+  Generated on Sun Dec 13 00:29:58 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.0.10).
 </div>
