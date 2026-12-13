@@ -408,8 +408,16 @@ module LibUI
       read_owned_text(super(window))
     end
 
+    def open_files(window)
+      read_owned_path_array(super(window))
+    end
+
     def open_folder(window)
       read_owned_text(super(window))
+    end
+
+    def open_folders(window)
+      read_owned_path_array(super(window))
     end
 
     def save_file(window)
@@ -755,6 +763,28 @@ module LibUI
       pointer.to_s.force_encoding(Encoding::UTF_8)
     ensure
       free_text(pointer) if pointer && !pointer.null?
+    end
+
+    def read_owned_path_array(pointer)
+      return nil if pointer.nil? || pointer.null?
+
+      encoding = if Fiddle::WINDOWS || RbConfig::CONFIG['host_os'].include?('darwin')
+                   Encoding::UTF_8
+                 else
+                   Encoding.find('filesystem')
+                 end
+      paths = []
+      offset = 0
+      loop do
+        address = pointer[offset, Fiddle::SIZEOF_VOIDP].unpack1('J')
+        break if address.zero?
+
+        paths << Fiddle::Pointer.new(address).to_s.force_encoding(encoding)
+        offset += Fiddle::SIZEOF_VOIDP
+      end
+      paths
+    ensure
+      free_text_array(pointer) if pointer && !pointer.null?
     end
 
     def read_borrowed_text(pointer)

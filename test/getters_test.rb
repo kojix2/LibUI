@@ -83,6 +83,28 @@ class GettersTest < Minitest::Test
     end
   end
 
+  def test_multiple_selection_dialogs_copy_paths_and_free_each_array_once
+    paths = ['/example/first.rb', '/example/second.rb']
+    strings = paths.map { |path| Fiddle::Pointer[path + "\0"] }
+    addresses = (strings.map(&:to_i) + [0]).pack('J*')
+    native_paths = Fiddle::Pointer[addresses]
+    freed = []
+
+    with_ffi_stub(:uiFreeTextArray, proc { |pointer| freed << pointer }) do
+      { open_files: :uiOpenFiles, open_folders: :uiOpenFolders }.each do |name, native_name|
+        result = native_paths
+        with_ffi_stub(native_name, proc { |_window| result }) do
+          assert_equal paths, LibUI.public_send(name, nil)
+
+          result = Fiddle::Pointer.new(0)
+          assert_nil LibUI.public_send(name, nil)
+        end
+      end
+    end
+
+    assert_equal [native_paths, native_paths], freed
+  end
+
   private
 
   def with_ffi_stub(name, replacement)

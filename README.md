@@ -77,7 +77,8 @@ a block or `Proc`; LibUI retains them for the native owner's lifetime.
 Native controls, images, attributes, and text layouts are still represented by
 Fiddle pointers. Common getters and setters use Ruby values:
 
-- Text and file dialog results are strings; a canceled file dialog returns `nil`.
+- Text and single-selection file dialog results are strings. `open_files` and
+  `open_folders` return arrays of paths. A canceled file dialog returns `nil`.
 - Size, position, color, and table selection results are arrays.
 - Date and time picker methods use Ruby `Time`, `DateTime`, or `Date` values.
 - Font getters return `LibUI::Font` values.
