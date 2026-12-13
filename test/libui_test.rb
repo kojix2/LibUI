@@ -45,6 +45,14 @@ class LibUITest < Minitest::Test
     LibUI.control_destroy(main_window) if main_window && !main_window.null?
   end
 
+  def test_path_add_rounded_rectangle_is_chainable
+    init_libui
+    LibUI::Path.open do |path|
+      assert_same path, path.add_rounded_rectangle(0, 0, 16, 8, 3).end_path
+      assert_equal 1, LibUI.draw_path_ended(path.to_ptr)
+    end
+  end
+
   def test_image_get_size_returns_logical_dimensions
     init_libui
     image = LibUI.new_image(64.5, 32.25)

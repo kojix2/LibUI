@@ -54,6 +54,11 @@ module LibUI
       self
     end
 
+    def add_rounded_rectangle(x, y, width, height, radius)
+      LibUI.draw_path_add_rounded_rectangle(to_ptr, x, y, width, height, radius)
+      self
+    end
+
     def end_path
       LibUI.draw_path_end(to_ptr)
       self
