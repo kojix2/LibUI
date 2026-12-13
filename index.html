@@ -183,6 +183,9 @@ Ruby rows and their libui-ng column types:</p>
 or <code>false</code> or <code>nil</code> to use native scrolling. Delta units depend on the
 platform and input device. Call <code>on_scroll_event</code> without a block to
 remove the callback.</p>
+<p><code>LibUI.area_on_drop_files(area) { |paths| ... }</code> receives dropped files as
+an array of Ruby path strings. Return <code>false</code> to reject the drop. Call
+<code>area_on_drop_files</code> without a block to remove the handler.</p>
 <h3 id="Images">Images</h3>
 <p>Apart from library configuration, <strong><code>image_append_rgba</code> is the only procedural
 helper without a direct C counterpart</strong>. The C API's <code>uiImageAppend</code> requires
@@ -221,7 +224,7 @@ Bug reports and pull requests are welcome in the
 <p><a href="LICENSE.txt">MIT</a></p></div></div>
 
       <div id="footer">
-  Generated on Sun Dec 13 00:52:26 2026 by
+  Generated on Sun Dec 13 01:11:36 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.0.10).
 </div>
