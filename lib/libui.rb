@@ -138,18 +138,19 @@ module LibUI
     end
 
     def area_on_drop_files(area, &block)
-      status = if block
-                 registration = Object.new
-                 handler = file_drop_handler(registration, block)
-                 FFI.uiAreaSetDropHandler(area, DropFormatFiles, handler, nil)
-               else
-                 FFI.uiAreaSetDropHandler(area, DropFormatNone, nil, nil)
-               end
-      raise Error, "could not set Area file drop handler (status #{status})" unless status == DropStatusOK
+      set_drop_handler(area, :uiAreaSetDropHandler, DropFormatFiles, block)
+    end
 
-      nil
-    ensure
-      CallbackRegistry.release_global(registration) if registration && status != DropStatusOK
+    def area_on_drop_text(area, &block)
+      set_drop_handler(area, :uiAreaSetDropHandler, DropFormatText, block)
+    end
+
+    def window_on_drop_files(window, &block)
+      set_drop_handler(window, :uiWindowSetDropHandler, DropFormatFiles, block)
+    end
+
+    def window_on_drop_text(window, &block)
+      set_drop_handler(window, :uiWindowSetDropHandler, DropFormatText, block)
     end
 
     def new_table_model(handler)
@@ -816,14 +817,33 @@ module LibUI
       free_text(pointer) if pointer && !pointer.null?
     end
 
-    def file_drop_handler(registration, block)
+    def set_drop_handler(target, setter, format, block)
+      if block
+        registration = Object.new
+        handler = drop_handler(registration, format, block)
+      else
+        format = DropFormatNone
+      end
+      status = FFI.public_send(setter, target, format, handler, nil)
+      raise Error, "could not set drop handler (status #{status})" unless status == DropStatusOK
+
+      nil
+    ensure
+      CallbackRegistry.release_global(registration) if registration && status != DropStatusOK
+    end
+
+    def drop_handler(registration, format, block)
       pointer = Fiddle::TYPE_VOIDP
       drop = Fiddle::Closure::BlockCaller.new(Fiddle::TYPE_INT, [pointer, pointer, pointer]) do |_info, payload, _data|
         begin
-          paths = read_owned_path_array(FFI.uiDropDataCopyFiles(payload))
-          next DropRejected if paths.nil?
+          value = if format == DropFormatFiles
+                    read_owned_path_array(FFI.uiDropDataCopyFiles(payload))
+                  else
+                    read_drop_text(payload)
+                  end
+          next DropRejected if value.nil?
 
-          block.call(paths) == false ? DropRejected : DropAccepted
+          block.call(value) == false ? DropRejected : DropAccepted
         rescue StandardError => e
           CallbackRegistry.report(e)
           DropRejected
@@ -844,6 +864,16 @@ module LibUI
       handler.ReleaseUserData = release
       CallbackRegistry.global(registration, [drop, release])
       handler
+    end
+
+    def read_drop_text(payload)
+      data = FFI::DropData.new(payload)
+      return nil unless data.Format == DropFormatText
+
+      text = data.Text
+      return nil if text.nil? || text.null?
+
+      text.to_s(data.TextLength).force_encoding(Encoding::UTF_8)
     end
 
     def read_owned_path_array(pointer)

@@ -87,8 +87,8 @@ class CallbackLifetimeTest < Minitest::Test
     end
   end
 
-  def test_area_file_drop_copies_paths_before_calling_the_ruby_block
-    area = Fiddle::Pointer.new(42)
+  def test_window_file_drop_copies_paths_before_calling_the_ruby_block
+    window = Fiddle::Pointer.new(42)
     path = Fiddle::Pointer["/example/file.rb\0"]
     addresses = [path.to_i, 0].pack('J*')
     native_paths = Fiddle::Pointer[addresses]
@@ -103,10 +103,10 @@ class CallbackLifetimeTest < Minitest::Test
       registered = [target, formats, handler.Size, user_data]
       LibUI::DropStatusOK
     end
-    with_ffi_stub(:uiAreaSetDropHandler, register) do
+    with_ffi_stub(:uiWindowSetDropHandler, register) do
       with_ffi_stub(:uiDropDataCopyFiles, proc { |_payload| result }) do
         with_ffi_stub(:uiFreeTextArray, proc { |array| freed << array }) do
-          LibUI.area_on_drop_files(area) do |paths|
+          LibUI.window_on_drop_files(window) do |paths|
             received = paths
             released_before_block = freed.dup
             raise 'drop callback failed' if disposition == :raise
@@ -115,7 +115,7 @@ class CallbackLifetimeTest < Minitest::Test
           end
 
           roots = LibUI.const_get(:CallbackRegistry).instance_variable_get(:@global)
-          assert_equal [area, LibUI::DropFormatFiles, LibUI::FFI::DropHandler.size, nil], registered
+          assert_equal [window, LibUI::DropFormatFiles, LibUI::FFI::DropHandler.size, nil], registered
           drop = roots.values.first.first
           assert_equal LibUI::DropAccepted, drop.call(0, 0, 0)
           assert_equal ['/example/file.rb'], received
@@ -137,6 +137,40 @@ class CallbackLifetimeTest < Minitest::Test
           assert_nil received
           assert_equal [native_paths, native_paths, native_paths], freed
         end
+      end
+    end
+  end
+
+  def test_text_drop_copies_utf8_for_windows_and_areas
+    control = Fiddle::Pointer.new(42)
+    text = "caf\u00E9"
+    native_text = Fiddle::Pointer.malloc(text.bytesize + 1, Fiddle::RUBY_FREE)
+    payload = LibUI::FFI::DropData.malloc(Fiddle::RUBY_FREE)
+    payload.Format = LibUI::DropFormatText
+    payload.Text = native_text
+    payload.TextLength = text.bytesize
+    roots = LibUI.const_get(:CallbackRegistry).instance_variable_get(:@global)
+
+    { window_on_drop_text: :uiWindowSetDropHandler, area_on_drop_text: :uiAreaSetDropHandler }.each do |name, setter|
+      requests = []
+      register = proc { |*args| requests << args; LibUI::DropStatusOK }
+      received = nil
+      native_text[0, text.bytesize + 1] = text + "\0"
+
+      with_ffi_stub(setter, register) do
+        LibUI.public_send(name, control) { |value| received = value }
+        assert_equal [control, LibUI::DropFormatText], requests.last.first(2)
+        drop, release = roots.values.last
+        assert_equal LibUI::DropAccepted, drop.call(0, payload.to_ptr.to_i, 0)
+        native_text[0, text.bytesize] = "x" * text.bytesize
+        assert_equal text, received
+        assert_equal Encoding::UTF_8, received.encoding
+
+        LibUI.public_send(name, control)
+        assert_equal [control, LibUI::DropFormatNone, nil, nil], requests.last
+        assert_equal 1, roots.size
+        release.call(0)
+        assert_empty roots
       end
     end
   end

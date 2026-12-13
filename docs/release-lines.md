@@ -29,7 +29,9 @@ directory containing its shared library. Windows may need the
 - Size, position, color, and table selection getters return arrays. Date and time pickers use Ruby date and time values. Font getters return `LibUI::Font`.
 - `open_files` and `open_folders` return arrays of paths or `nil` on cancellation.
 - `AreaHandler#on_scroll_event` supplies coordinates, deltas, and modifiers. Return `true` to consume the event or `false` or `nil` for native scrolling. Delta units vary by platform and device.
-- `LibUI.area_on_drop_files(area) { |paths| ... }` supplies Ruby path strings. Return `false` to reject the drop. Omit the block to clear either Area handler.
+- `area_on_drop_files` and `window_on_drop_files` pass arrays of paths.
+  `area_on_drop_text` and `window_on_drop_text` pass UTF-8 strings.
+  Each target has one handler. Return `false` to reject a drop. Omit the block to clear the handler.
 - `image_append` takes premultiplied RGBA. `image_append_rgba` converts straight RGBA from a copy.
 - `image_buffer_update` and `image_buffer_update_rect` take an RGBA byte string and a byte stride.
   Keep the string unchanged during the call. Both return `true` on success.
