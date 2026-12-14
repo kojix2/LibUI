@@ -284,12 +284,12 @@ UI.tab_on_selected(tab) do |sender|
 end
 UI.box_append(right_column, tab, 1)
 
-text_entry = UI.new_entry
-UI.entry_set_text(text_entry, 'Please enter your feelings')
-UI.entry_on_changed(text_entry) do |sender|
-  puts "Current textbox data: #{UI.entry_text(sender)}"
+text_entry = UI.new_multiline_entry
+UI.multiline_entry_set_text(text_entry, 'Please enter your feelings')
+UI.multiline_entry_on_changed(text_entry) do |sender|
+  puts "Current textbox data: #{UI.multiline_entry_text(sender)}"
 end
-UI.box_append(page_one, text_entry, 0)
+UI.box_append(page_one, text_entry, 1)
 
 UI.control_show(main_window)
 
