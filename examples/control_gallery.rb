@@ -275,7 +275,7 @@ UI.box_append(lists_box, radio_buttons, 1)
 
 # Tab
 tab = UI.new_tab
-page_one = UI.new_horizontal_box
+page_one = UI.new_vertical_box
 UI.tab_append(tab, 'Page 1', page_one)
 UI.tab_append(tab, 'Page 2', UI.new_horizontal_box)
 UI.tab_append(tab, 'Page 3', UI.new_horizontal_box)
@@ -289,7 +289,7 @@ UI.entry_set_text(text_entry, 'Please enter your feelings')
 UI.entry_on_changed(text_entry) do |sender|
   puts "Current textbox data: #{UI.entry_text(sender)}"
 end
-UI.box_append(page_one, text_entry, 1)
+UI.box_append(page_one, text_entry, 0)
 
 UI.control_show(main_window)
 
