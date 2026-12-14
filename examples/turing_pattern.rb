@@ -48,9 +48,8 @@ require 'libui'
 # A matrix calculation library for Ruby like NumPy.
 require 'numo/narray'
 
-# generate png image from narray(faster)
+# Optional alternative for PNG export.
 # require 'magro'
-require 'chunky_png'
 
 module GrayScott
   # shorthand
@@ -237,13 +236,11 @@ end
 UI = LibUI
 UI.init
 
-width        = 100
-height       = 100
-ratio        = 2
-pix_size     = 4
+model_width  = 200
+model_height = 200
+image_scale  = 2
+image_offset = 4
 pointer_size = 5
-model_width  = width * ratio
-model_height = height * ratio
 
 @model = GrayScott::Model.new(width: model_width, height: model_height)
 @model.clear
@@ -349,29 +346,23 @@ end
 
 # area
 
-brush = UI::Brush.new
+image_buffer = UI.new_image_buffer(model_width, model_height, UI::ImageBufferRGBA8Straight)
+raise 'Failed to create image buffer' if image_buffer.nil? || image_buffer.null?
+
+rgba = Numo::UInt8.new(model_height, model_width, 4).fill(255)
+byte_stride = model_width * 4
 
 area_handler = UI::AreaHandler.new(draw: ->(event) do
-  rgb = (GrayScott::Color.colorize(@model.public_send(@uv.to_sym), @color_type)
-                         .cast_to(Numo::SFloat)
-                         .inplace / 255.0)
-        .reshape!(height, ratio, width, ratio, 3).sum(1, 3) # Resize
-        .inplace / (ratio**2)
-  # 200 x 200 => 100 x 100 because LibUI is slow...
-  height.times do |y|
-    width.times do |x|
-      UI::Path.open do |path|
-        path.add_rectangle(pix_size * (x + 1), pix_size * (y + 1),
-                           pix_size, pix_size).end_path
-        brush.color = [rgb[y, x, 0], rgb[y, x, 1], rgb[y, x, 2], 1.0]
-        event.context.fill(path, brush)
-      end
-    end
-  end
+  rgba[true, true, 0...3] = GrayScott::Color.colorize(@model.public_send(@uv.to_sym), @color_type)
+  next unless UI.image_buffer_update(image_buffer, rgba.to_string, byte_stride)
+
+  event.context.draw_image_buffer(image_buffer, image_offset, image_offset,
+                                  model_width * image_scale, model_height * image_scale,
+                                  interpolation: UI::ImageBufferInterpolationNearest)
 end, mouse_event: ->(event) do
   if event.down == 1
-    x = event.x * (ratio / pix_size.to_f)
-    y = event.y * (ratio / pix_size.to_f)
+    x = event.x / image_scale
+    y = event.y / image_scale
     next if x >= model_width + pointer_size ||
             y >= model_height + pointer_size
 
@@ -529,10 +520,13 @@ UI.button_on_clicked(button_capture) do
     if defined?(Magro::IO)
       Magro::IO.imsave(file_path, image)
     else
+      require 'chunky_png'
       img = ChunkyPNG::Image.from_rgb_stream(model_width, model_height, image.to_string)
       img.save(file_path)
     end
   end
+rescue LoadError
+  UI.msg_box_error(@main_window, 'PNG Export', 'Install chunky_png to save PNG images: gem install chunky_png')
 end
 
 # hbox
@@ -563,6 +557,7 @@ UI.box_append(vbox, @area, 1)
 # main window
 
 @main_window = UI.new_window('Turing Pattern', 440, 560, 1)
+UI.control_on_destroyed(@main_window) { @main_window = nil }
 UI.window_set_margined(@main_window, 1)
 UI.window_set_child(@main_window, vbox)
 
@@ -586,5 +581,10 @@ UI.queue_main do
   end
 end
 
-UI.main
-UI.uninit
+begin
+  UI.main
+ensure
+  UI.control_destroy(@main_window) if @main_window
+  UI.free_image_buffer(image_buffer)
+  UI.uninit
+end
