@@ -10,7 +10,7 @@ require_relative 'lib/libui/version'
 require_relative 'lib/libui/platform'
 
 # Configuration
-COMMIT_HASH = ENV['LIBUI_NG_COMMIT_HASH'] || '74850408'
+COMMIT_HASH = ENV['LIBUI_NG_COMMIT_HASH'] || '52240e14'
 
 # Path constants
 BUILD_DIR = 'builddir'
