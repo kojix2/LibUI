@@ -40,6 +40,6 @@ UI.uninit
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| <img alt="LibUI window on Windows" src="https://user-images.githubusercontent.com/5798442/103118046-900ea780-46b0-11eb-81fc-32626762e4df.png"> | <img alt="LibUI window on macOS" src="https://user-images.githubusercontent.com/5798442/103118059-99980f80-46b0-11eb-9d12-324ec4d297c9.png"> | <img alt="LibUI Control Gallery on Linux" src="https://raw.githubusercontent.com/kojix2/LibUI/screenshots/control_gallery-linux.png"> |
+| <img alt="LibUI Control Gallery on Windows" src="https://raw.githubusercontent.com/kojix2/LibUI/screenshots/control_gallery-windows.png"> | <img alt="LibUI Control Gallery on macOS" src="https://raw.githubusercontent.com/kojix2/LibUI/screenshots/control_gallery-macos.png"> | <img alt="LibUI Control Gallery on Linux" src="https://raw.githubusercontent.com/kojix2/LibUI/screenshots/control_gallery-linux.png"> |
 
 [MIT License](LICENSE.txt)
