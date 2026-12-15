@@ -12,22 +12,33 @@ on:
       - Rakefile
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
-  group: control-gallery-screenshot
+  group: control-gallery-screenshot-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   screenshot:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
-    permissions:
-      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            runner: ubuntu-24.04
+          - platform: windows
+            runner: windows-2025
+          - platform: macos
+            runner: macos-15
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install native dependencies
+        if: matrix.platform == 'linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libffi-dev libgtk-3-0t64 xvfb xauth openbox wmctrl imagemagick
@@ -37,7 +48,8 @@ jobs:
           bundler-cache: true
       - name: Download libui shared library
         run: bundle exec rake vendor:auto
-      - name: Prepare control gallery launcher
+      - name: Prepare control gallery launcher on Linux and macOS
+        if: matrix.platform != 'windows'
         run: |
           mkdir -p tmp
           cat > tmp/control_gallery <<'EOF'
@@ -46,12 +58,40 @@ jobs:
           exec bundle exec ruby -Ilib examples/control_gallery.rb
           EOF
           chmod +x tmp/control_gallery
+      - name: Prepare control gallery launcher on Windows
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path tmp | Out-Null
+          Copy-Item -LiteralPath (Get-Command rubyw.exe).Source -Destination tmp/rubyw.exe
       - name: Capture control gallery
         uses: kojix2/window-screenshot-action@6784554294d7a02b7e95101519173c708195c672
+        # The action launches one process without arguments; preload the example in rubyw.exe.
+        env:
+          RUBYOPT: ${{ matrix.platform == 'windows' && '-Ilib -rbundler/setup -r./examples/control_gallery' || '' }}
         with:
-          os: ubuntu
-          app-names: tmp/control_gallery
-          output-files: tmp/screenshots/control_gallery-linux.png
+          os: ${{ matrix.platform == 'linux' && 'ubuntu' || matrix.platform }}
+          app-names: ${{ matrix.platform == 'windows' && 'tmp/rubyw.exe' || 'tmp/control_gallery' }}
+          output-files: tmp/screenshots/control_gallery-${{ matrix.platform }}.png
+      - uses: actions/upload-artifact@v7
+        with:
+          name: control-gallery-${{ matrix.platform }}
+          path: tmp/screenshots/control_gallery-${{ matrix.platform }}.png
+          if-no-files-found: error
+
+  publish:
+    needs: screenshot
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: control-gallery-*
+          path: tmp/screenshots
+          merge-multiple: true
       - name: Update README screenshot
         uses: peaceiris/actions-gh-pages@v4
         with:
