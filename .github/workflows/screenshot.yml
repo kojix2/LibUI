@@ -1,0 +1,61 @@
+name: Control gallery screenshot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/screenshot.yml
+      - examples/control_gallery.rb
+      - lib/**
+      - Gemfile
+      - libui.gemspec
+      - Rakefile
+  workflow_dispatch:
+
+concurrency:
+  group: control-gallery-screenshot
+  cancel-in-progress: true
+
+jobs:
+  screenshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libffi-dev libgtk-3-0t64 xvfb xauth openbox wmctrl imagemagick
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - name: Download libui shared library
+        run: bundle exec rake vendor:auto
+      - name: Prepare control gallery launcher
+        run: |
+          mkdir -p tmp
+          cat > tmp/control_gallery <<'EOF'
+          #!/usr/bin/env bash
+          # Keep Ruby in the process whose window the action looks up.
+          exec bundle exec ruby -Ilib examples/control_gallery.rb
+          EOF
+          chmod +x tmp/control_gallery
+      - name: Capture control gallery
+        uses: kojix2/window-screenshot-action@6784554294d7a02b7e95101519173c708195c672
+        with:
+          os: ubuntu
+          app-names: tmp/control_gallery
+          output-files: tmp/screenshots/control_gallery-linux.png
+      - name: Update README screenshot
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: screenshots
+          publish_dir: ./tmp/screenshots
+          keep_files: true
